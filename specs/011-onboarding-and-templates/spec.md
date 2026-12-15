@@ -10,6 +10,8 @@ A new person meets a prompt box, a warning about models, and four engines. Nothi
 
 This milestone is the first sixty seconds: templates that play, a tour that is three clicks, and empty states that name the one action that fills them.
 
+**The rule it is held to (GarageBand's):** a person emerges into the studio by example, not by learning controls. The first screen shows one path forward, the template *is* the tutorial, and everything else waits behind "More" until it is asked for.
+
 ## Who benefits and why
 
 - **Composers** get a studio that behaves like the tool they already know.
@@ -58,6 +60,8 @@ Projects, library and samples empty states name the action and offer it.
 - **FR-003**: - **FR-003**: Every empty state has a primary action and one sentence of why.
 - **FR-004**: - **FR-004**: The docs page is reachable from the help button and from every empty state.
 - **FR-005**: - **FR-005**: Onboarding works with no engine and no model.
+- **FR-006**: "Show me" plays the 40-second tour in place and then offers to do the same thing on the person's own project.
+- **FR-007**: Write mode shows at most seven controls at rest; the count is checked in the onboarding test.
 
 ## Out of scope
 

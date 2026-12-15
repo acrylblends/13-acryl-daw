@@ -40,6 +40,7 @@ A milestone is a folder of specs; a task is something one person can finish and 
 
 ## Product laws
 
+- **Learn by example.** A person emerges into the studio by example, not by learning controls: templates that play, a tour that demonstrates, depth behind one "More". Reading the docs is the fallback, never the first step. Write mode holds at most seven controls at rest; a control that cannot earn its place moves to Mix, to More, or out.
 - The number system 1–12 is not used here; the studio speaks in notes, seconds, bars and BPM, and every screen that shows a number says its unit.
 - Destructive actions (delete a project, empty the trash, stop an engine) ask once and are undoable where the engine can.
 - The transport is the same in every view: space plays, escape stops, and the playhead never jumps without a reason.

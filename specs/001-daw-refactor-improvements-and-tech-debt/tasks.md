@@ -23,6 +23,8 @@
 | [ ] | UI-05 | P2 | A "Write / Mix" switch: the mixer panel only exists in Mix | mixer is always reachable and takes half the screen | Editor opens in Write with one lane row more visible |
 | [ ] | UI-06 | P2 | Empty states that teach: library, projects, samples | `library.png` empty right pane | Each empty state names the one action that fills it |
 | [ ] | UI-07 | P2 | In-app link to `/docs` from the help button | the portal exists, nothing points at it | Help menu opens the docs |
+| [ ] | UI-08 | P1 | Write mode holds at most seven controls at rest (transport, tempo, sections, lanes, selection actions, mode switch, export) | editor toolbar has ~14 | A screenshot of Write mode counts seven |
+| [ ] | UI-09 | P1 | "Show me": the tour plays in place (the 40 s tour), then offers "do this with your project" | the tour lives only in the docs | First run can watch and then act |
 
 ## The agent
 

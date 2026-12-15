@@ -183,6 +183,7 @@
 
 <h2><span class="n">02</span>The proposal</h2>
 <p class="lede">Five screens, rebuilt around one idea: <b>every action has a target, and sound is the feedback</b>. These are wireframes in the app's own palette — the point is the layout and the words, not the pixels.</p>
+<div class="note"><b>The GarageBand rule, adopted.</b> A person should <i>emerge</i> into this studio by example, not by learning a hundred controls. That is the test every screen here is held to: can someone who has never seen ACRYLDAW do something musical in the first minute, and only then discover the depth? See <a href="#garageband">what we take from GarageBand</a>.</div>
 
 <h3>A · Home — start with something that plays</h3>
 <div class="split">
@@ -307,7 +308,7 @@
   </ol>
 </div>
 
-<h2><span class="n">03</span>Six principles behind the screens</h2>
+<h2><span class="n">03</span>Seven principles behind the screens</h2>
 <div class="principles">
   <div class="principle"><b>Sound is the feedback</b><span>Every AI or edit action auditions itself; no “done” without sound.</span></div>
   <div class="principle"><b>Every action has a target</b><span>Selection raises actions; the toolbar keeps only the global.</span></div>
@@ -315,6 +316,7 @@
   <div class="principle"><b>Plain language first</b><span>“Engine idle”, “Downloading 3.5 GB”, “96 BPM”. Hardware on hover.</span></div>
   <div class="principle"><b>The agent shows its work</b><span>Tool results are cards with Open, Play, Undo — never raw JSON.</span></div>
   <div class="principle"><b>Nothing is lost</b><span>Undo covers agent edits too; the project is saved before and after.</span></div>
+  <div class="principle"><b>Learn by example</b><span>Templates and the tour teach; there is no manual to read before the first note.</span></div>
 </div>
 
 <h2><span class="n">04</span>What this buys, and what it costs</h2>
@@ -339,7 +341,19 @@
   <tr><td>First-run tour and templates</td><td><b>011</b> Onboarding</td><td>templates are projects, shipped as JSON</td></tr>
 </table>
 
-<h2><span class="n">06</span>Open questions</h2>
+<h2 id="garageband"><span class="n">06</span>What we take from GarageBand</h2>
+<p class="lede">The reference is not its features — it is its discipline. Six patterns, each turned into a rule for this app.</p>
+<div class="principles">
+  <div class="principle"><b>1 · Templates are the tutorial</b><span>Open the app, pick “Lo-fi”, and it plays. The first lesson is a song that already works, with lanes named and a note on why each is there.</span></div>
+  <div class="principle"><b>2 · One visible path forward</b><span>One primary button per screen. Everything else is secondary until the person asks for it (Write mode shows the transport, the sections and the lanes — nothing else).</span></div>
+  <div class="principle"><b>3 · Show, don't explain</b><span>A 20-second “show me” loops the tour in place, then offers “do this with your project”. Reading is the fallback, never the path.</span></div>
+  <div class="principle"><b>4 · Depth on demand</b><span>Advanced controls live behind a single “More” per area, remembered per person — the same shape as GarageBand's mixer and plugin drawers.</span></div>
+  <div class="principle"><b>5 · The instrument is the interface</b><span>The timeline is the biggest thing on screen, the playhead is the cursor, and every action returns to sound within a beat.</span></div>
+  <div class="principle"><b>6 · Nothing to configure before the first note</b><span>No engine choice, no model, no account. Setup happens when a person asks for something that needs it — and says exactly what it will fetch.</span></div>
+</div>
+<div class="note warn"><b>The budget.</b> Write mode shows at most <b>seven</b> controls at rest (transport, tempo, sections, lanes, selection actions, the mode switch, export). If a control cannot earn its place there, it moves to Mix, to More, or out. That number is the acceptance test for the redesign, not a slogan.</div>
+
+<h2><span class="n">07</span>Open questions</h2>
 <div class="q"><b>Write / Mix as a switch — or two windows?</b><span>A switch is simpler and keeps one project in view. A second window is a real pro pattern (arrange on one screen, console on another) but doubles the state to keep in sync. My call: switch first, measure.</span></div>
 <div class="q"><b>Are sections a data type or a view?</b><span>If sections own clips, they can be looped and sent as a unit — but moving a section must move its audio. If they are markers, they are cheap and cannot break playback. My call: sections own a range and per-section mix overrides, clips stay global.</span></div>
 <div class="q"><b>Should the agent be able to hear?</b><span>Not literally: but it can read the render's LUFS and spectrum, and say “the chorus is 3 dB louder but 2 dB duller”. That is milestone 008's stretch goal, not this round.</span></div>

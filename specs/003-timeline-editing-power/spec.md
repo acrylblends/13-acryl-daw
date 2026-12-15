@@ -58,6 +58,7 @@ A lane for volume, pan, filter or send, drawn with the mouse, heard immediately.
 - **FR-003**: - **FR-003**: A tempo map replaces the single BPM: tempo points, constant or ramped, and the grid follows.
 - **FR-004**: - **FR-004**: Automation lanes are per-parameter, sample-accurate in the offline render, and visible in the mixer.
 - **FR-005**: - **FR-005**: Ripple edit (delete time) is available on a section or a selection.
+- **FR-006**: Write mode holds at most seven controls at rest; the rest live in Mix or behind one "More" per area, remembered per person.
 
 ## Out of scope
 
