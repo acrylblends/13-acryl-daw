@@ -1408,13 +1408,12 @@ onBeforeRouteLeave((_to, _from, next) => {
           />
         </label>
 
-        <div class="flex items-center overflow-hidden rounded border border-border" role="group" :aria-label="t('editor.tools.label')">
+        <div class="seg" role="group" :aria-label="t('editor.tools.label')">
           <button
-            v-for="(x, i) in TOOLS"
+            v-for="x in TOOLS"
             :key="x.id"
             type="button"
-            class="flex items-center px-2 py-1.5"
-            :class="[tool === x.id ? 'bg-accent1/10 text-accent1' : 'text-text-dim hover:bg-panel', i ? 'border-l border-border' : '']"
+            class="flex items-center"
             :aria-pressed="tool === x.id"
             :aria-label="t(`editor.tools.${x.id}`)"
             :title="`${t(`editor.tools.${x.id}`)} (${x.key})`"
@@ -1423,21 +1422,13 @@ onBeforeRouteLeave((_to, _from, next) => {
             <component :is="x.icon" class="h-3.5 w-3.5 shrink-0" />
           </button>
         </div>
+        <div class="seg" role="group" :aria-label="t('editor.rulerTitle')">
+          <button type="button" class="tabular-nums" :title="t('editor.rulerTitle')" :aria-pressed="rulerMode === 'time'" @click="rulerMode !== 'time' && toggleRulerMode()">0:00</button>
+          <button type="button" class="tabular-nums" :title="t('editor.rulerTitle')" :aria-pressed="rulerMode === 'bars'" @click="rulerMode !== 'bars' && toggleRulerMode()">1 | 2</button>
+        </div>
         <button
           type="button"
-          class="flex items-center overflow-hidden rounded border border-border text-xs font-medium tabular-nums"
-          :title="t('editor.rulerTitle')"
-          :aria-label="t('editor.rulerTitle')"
-          :aria-pressed="rulerMode === 'bars'"
-          @click="toggleRulerMode"
-        >
-          <span class="px-2 py-1" :class="rulerMode === 'time' ? 'bg-accent1/10 text-accent1' : 'text-text-dim'">0:00</span>
-          <span class="border-l border-border px-2 py-1" :class="rulerMode === 'bars' ? 'bg-accent1/10 text-accent1' : 'text-text-dim'">1 | 2</span>
-        </button>
-        <button
-          type="button"
-          class="flex items-center gap-1.5 rounded border px-2 py-1 text-xs font-medium"
-          :class="store.project.snapEnabled ? 'border-accent1 text-accent1 bg-accent1/10' : 'border-border text-text-dim hover:bg-panel'"
+          class="tg"
           :aria-pressed="store.project.snapEnabled"
           :title="t('editor.snapTitle')"
           @click="store.toggleSnap()"
@@ -1447,8 +1438,7 @@ onBeforeRouteLeave((_to, _from, next) => {
         </button>
         <button
           type="button"
-          class="flex items-center gap-1.5 rounded border px-2 py-1 text-xs font-medium"
-          :class="store.project.loopRegion?.enabled ? 'border-status-done text-status-done bg-status-done/10' : 'border-border text-text-dim hover:bg-panel'"
+          class="tg"
           :aria-pressed="!!store.project.loopRegion?.enabled"
           :title="t('editor.loopTitle')"
           @click="store.toggleLoop()"
