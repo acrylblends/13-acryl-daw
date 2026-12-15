@@ -21,6 +21,14 @@
       "caption": "The editor: clips you can drag, trim, cut and erase, stems as lanes, warp to the project tempo, the AI arranger writing a part"
     },
     {
+      "file": "sketch.png",
+      "caption": "daw_sketch wrote a whole arrangement from “dark 8-bar intro, night train”: A minor at 84, i–VI–III–VII, chords, bass and melody, as MIDI the editor plays"
+    },
+    {
+      "file": "samples.png",
+      "caption": "A kick generated on the CPU by the Samples panel (small-sfx-base), landed on its own lane"
+    },
+    {
       "file": "mixer.png",
       "caption": "The mixer: a channel strip and a master with EQ, compressor, filter, drive, chorus, delay, reverb and bitcrush"
     },
