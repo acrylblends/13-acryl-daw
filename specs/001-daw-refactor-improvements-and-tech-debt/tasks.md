@@ -17,14 +17,14 @@
 | | Id | Sev | Task | Evidence | Acceptance |
 |---|---|---|---|---|---|
 | [x] | UI-01 | P0 | Remove the old agent panel and its routes | 0.3.0 | No `Ask the agent`; frame chat only |
-| [ ] | UI-02 | P1 | The home page's first action works with no engine (template/sketch); setup becomes a card | `home.png`: "Nothing can write it: start ACE-Step…" | First run reaches a playing sketch in ≤2 min with nothing installed |
-| [ ] | UI-03 | P1 | Plain language in the header: "Engine idle" / "Generating · 42%" instead of "GPU is free 38/64 GB" | `home.png` header | No memory figure in the header without a tooltip that explains it |
+| [x] | UI-02 | P1 | The home page's first action works with no engine (template/sketch); setup becomes a card | `home.png`: "Nothing can write it: start ACE-Step…" | First run reaches a playing sketch in ≤2 min with nothing installed |
+| [x] | UI-03 | P1 | Plain language in the header: "Engine idle" / "Generating · 42%" instead of "GPU is free 38/64 GB" | `home.png` header | No memory figure in the header without a tooltip that explains it |
 | [ ] | UI-04 | P1 | Selection-scoped action chips in the editor (Split, Duplicate, AI here, Set loop) | selection works, actions are in the toolbar | Selecting a clip shows its actions within 24 px of it |
 | [ ] | UI-05 | P2 | A "Write / Mix" switch: the mixer panel only exists in Mix | mixer is always reachable and takes half the screen | Editor opens in Write with one lane row more visible |
 | [ ] | UI-06 | P2 | Empty states that teach: library, projects, samples | `library.png` empty right pane | Each empty state names the one action that fills it |
 | [ ] | UI-07 | P2 | In-app link to `/docs` from the help button | the portal exists, nothing points at it | Help menu opens the docs |
 | [ ] | UI-08 | P1 | Write mode holds at most seven controls at rest (transport, tempo, sections, lanes, selection actions, mode switch, export) | editor toolbar has ~14 | A screenshot of Write mode counts seven |
-| [ ] | UI-09 | P1 | "Show me": the tour plays in place (the 40 s tour), then offers "do this with your project" | the tour lives only in the docs | First run can watch and then act |
+| [x] | UI-09 | P1 | "Show me": the tour plays in place (the 40 s tour), then offers "do this with your project" | the tour lives only in the docs | First run can watch and then act |
 
 ## The agent
 
