@@ -353,10 +353,11 @@
 </div>
 <div class="note warn"><b>The budget.</b> Write mode shows at most <b>seven</b> controls at rest (transport, tempo, sections, lanes, selection actions, the mode switch, export). If a control cannot earn its place there, it moves to Mix, to More, or out. That number is the acceptance test for the redesign, not a slogan.</div>
 
-<h2><span class="n">07</span>Open questions</h2>
-<div class="q"><b>Write / Mix as a switch — or two windows?</b><span>A switch is simpler and keeps one project in view. A second window is a real pro pattern (arrange on one screen, console on another) but doubles the state to keep in sync. My call: switch first, measure.</span></div>
-<div class="q"><b>Are sections a data type or a view?</b><span>If sections own clips, they can be looped and sent as a unit — but moving a section must move its audio. If they are markers, they are cheap and cannot break playback. My call: sections own a range and per-section mix overrides, clips stay global.</span></div>
-<div class="q"><b>Should the agent be able to hear?</b><span>Not literally: but it can read the render's LUFS and spectrum, and say “the chorus is 3 dB louder but 2 dB duller”. That is milestone 008's stretch goal, not this round.</span></div>
+<h2><span class="n">07</span>Decisions</h2>
+<p class="lede">The three questions this review opened, answered in review. They are settled: the specs follow these, not the alternatives.</p>
+<div class="q"><b>Write / Mix — decided: one screen, a switch.</b><span>The view re-renders in place; no second window and no second copy of the project state. The mode is remembered per person and per project. <i>(Owner, in review.)</i></span></div>
+<div class="q"><b>Sections — decided: a range with its own mix overrides.</b><span>Sections name ranges and can carry per-lane volume and mute for their bars; clips stay global, so moving a section moves the clips that start inside it and playback can never break. <i>(Owner, agreeing with the review's call.)</i></span></div>
+<div class="q"><b>The agent hears — decided: build it.</b><span>Not a metaphor: after a render, the engine analyses the WAV it already produced (integrated loudness, true peak, band energy over time) and a <code>daw_analyse</code> tool returns that as words and numbers, so the agent can say “the chorus is 3 dB louder but 2 dB duller” and act on it. It is milestone 008, not a stretch goal. <i>(Owner: “if it's technically possible, let's do it.”)</i></span></div>
 
 <footer>
   ACRYLDAW · design review 01 · written from <code>specs/001-daw-refactor-improvements-and-tech-debt/</code> · annotate anything on this page; the notes come back as a spec update. Screenshots: the running studio, 0.3.0.

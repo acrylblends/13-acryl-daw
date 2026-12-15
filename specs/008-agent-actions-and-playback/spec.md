@@ -46,6 +46,12 @@ Every write tool answers with a project card in the chat: name, bars, lanes, Ope
 
 **Independent test**: With the bar, `/tempo 84` sets the tempo without a model round-trip.
 
+### User story 4 — the agent hears the mix (Priority: P2)
+
+The agent renders a section, reads its loudness and spectrum, and reports what changed in words a person can act on.
+
+**Independent test**: With the bar, two renders of the same chorus report a measured difference and the agent names it without being told which is which.
+
 **Acceptance**
 
 1. **Given** the studio as it is, **when** the flow is used as described, **then** it behaves as the story says and survives a reload.
@@ -57,7 +63,8 @@ Every write tool answers with a project card in the chat: name, bars, lanes, Ope
 - **FR-002**: - **FR-002**: Write tools return `{kind: 'project', id, name, bars, lanes}` and the chat renders a card.
 - **FR-003**: - **FR-003**: Undo groups an agent's edits into one step per message.
 - **FR-004**: - **FR-004**: Slash commands are declared by the tools plugin and shown in the composer.
-- **FR-005**: - **FR-005**: A `daw_analyse` tool reads the last render's loudness and spectrum and describes it in words.
+- **FR-005**: - **FR-005**: A `daw_analyse` tool reads the last render's WAV (integrated loudness, true peak, per-band energy over time) and answers with numbers and a sentence, so the agent can compare two sections or two versions.
+- **FR-006**: The analysis is the engine's (Python, on the rendered file), not the page's; it works when the page is closed.
 
 ## Out of scope
 
