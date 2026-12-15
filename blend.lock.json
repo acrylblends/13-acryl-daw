@@ -5,10 +5,10 @@
     "version": "0.6.4"
   },
   "origin": {
-    "id": "acrylblends.acryldaw",
+    "id": "acrylblends.daw",
     "kind": "Blueprint",
     "version": "0.1.0",
-    "digest": "4cce96a715cba9ad79158fd8f0d2542694316c6612c954baf07cd037dc904512"
+    "digest": "8826034f6c246a04b999b9c4a275ea03df0081b9cdf04135c4a142b414756f4e"
   },
   "parameters": {
     "approval": false,
