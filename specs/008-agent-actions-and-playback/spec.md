@@ -1,0 +1,70 @@
+# Feature Specification: Agent actions and playback
+
+**Feature Directory**: `specs/008-agent-actions-and-playback/`  
+**Status**: Planned  
+**Milestone**: 008
+
+## Objective
+
+The frame's agent can read the studio and change a project's data, but it cannot play, loop, or show its work. Tool results arrive as JSON text; the person then finds the project, opens it, and presses play. The agent is a clerk, not a collaborator.
+
+This milestone gives the agent hands and a voice: playback and loop control, result cards with Open / Play / Undo, slash commands, and a way to analyse what a render sounds like.
+
+## Who benefits and why
+
+- **Composers** get a studio that behaves like the tool they already know.
+- **The maintainer** gets a slice small enough to finish and prove.
+- **Agents** get a surface whose state is legible and whose actions are reversible.
+
+## User stories
+
+### User story 1 — Hear what it made (Priority: P1)
+
+The agent can start, stop and loop playback, and say what it is playing.
+
+**Independent test**: With the bar, 'play the chorus twice' starts the transport over the section twice.
+
+**Acceptance**
+
+1. **Given** the studio as it is, **when** the flow is used as described, **then** it behaves as the story says and survives a reload.
+2. **Given** the same flow, **when** something fails (no engine, no model), **then** the interface names the missing thing and the one action that fixes it.
+
+### User story 2 — Show the result (Priority: P1)
+
+Every write tool answers with a project card in the chat: name, bars, lanes, Open, Play, Undo.
+
+**Independent test**: With the bar, a sketch appears as a card and its Open button navigates the canvas.
+
+**Acceptance**
+
+1. **Given** the studio as it is, **when** the flow is used as described, **then** it behaves as the story says and survives a reload.
+2. **Given** the same flow, **when** something fails (no engine, no model), **then** the interface names the missing thing and the one action that fixes it.
+
+### User story 3 — Type a command, not a prompt (Priority: P2)
+
+`/sketch`, `/tempo`, `/play`, `/mix` invoke their tools deterministically.
+
+**Independent test**: With the bar, `/tempo 84` sets the tempo without a model round-trip.
+
+**Acceptance**
+
+1. **Given** the studio as it is, **when** the flow is used as described, **then** it behaves as the story says and survives a reload.
+2. **Given** the same flow, **when** something fails (no engine, no model), **then** the interface names the missing thing and the one action that fixes it.
+
+## Requirements
+
+- **FR-001**: - **FR-001**: `daw_play`, `daw_stop`, `daw_loop` act through the door on the open page; they fail with a clear message when no page is open.
+- **FR-002**: - **FR-002**: Write tools return `{kind: 'project', id, name, bars, lanes}` and the chat renders a card.
+- **FR-003**: - **FR-003**: Undo groups an agent's edits into one step per message.
+- **FR-004**: - **FR-004**: Slash commands are declared by the tools plugin and shown in the composer.
+- **FR-005**: - **FR-005**: A `daw_analyse` tool reads the last render's loudness and spectrum and describes it in words.
+
+## Out of scope
+
+- Features owned by other milestones; cross-references only.
+- A rewrite of the Vue interface or the engine.
+
+## Success criteria
+
+- The stories above are demonstrated in the running app, with a screenshot or a test for each.
+- The milestone is marked done in `specs/ROADMAP.md` with the version it shipped in.

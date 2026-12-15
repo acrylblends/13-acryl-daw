@@ -1,0 +1,70 @@
+# Feature Specification: Onboarding and templates
+
+**Feature Directory**: `specs/011-onboarding-and-templates/`  
+**Status**: Planned  
+**Milestone**: 011
+
+## Objective
+
+A new person meets a prompt box, a warning about models, and four engines. Nothing teaches, nothing is pre-filled, and the empty states are blank panels. The only route to a first song is reading the docs.
+
+This milestone is the first sixty seconds: templates that play, a tour that is three clicks, and empty states that name the one action that fills them.
+
+## Who benefits and why
+
+- **Composers** get a studio that behaves like the tool they already know.
+- **The maintainer** gets a slice small enough to finish and prove.
+- **Agents** get a surface whose state is legible and whose actions are reversible.
+
+## User stories
+
+### User story 1 — First run makes music (Priority: P1)
+
+A three-step first run: choose a template, hear it, change the tempo.
+
+**Independent test**: With the bar, a fresh install reaches a playing project in under 60 seconds, no model needed.
+
+**Acceptance**
+
+1. **Given** the studio as it is, **when** the flow is used as described, **then** it behaves as the story says and survives a reload.
+2. **Given** the same flow, **when** something fails (no engine, no model), **then** the interface names the missing thing and the one action that fixes it.
+
+### User story 2 — Templates that teach (Priority: P1)
+
+Templates ship as projects with named lanes, a tempo, a progression and notes on why.
+
+**Independent test**: With the bar, 'Lo-fi' opens with four lanes and a comment per lane.
+
+**Acceptance**
+
+1. **Given** the studio as it is, **when** the flow is used as described, **then** it behaves as the story says and survives a reload.
+2. **Given** the same flow, **when** something fails (no engine, no model), **then** the interface names the missing thing and the one action that fixes it.
+
+### User story 3 — Empty states that help (Priority: P2)
+
+Projects, library and samples empty states name the action and offer it.
+
+**Independent test**: With the bar, an empty library offers upload and generate, in place.
+
+**Acceptance**
+
+1. **Given** the studio as it is, **when** the flow is used as described, **then** it behaves as the story says and survives a reload.
+2. **Given** the same flow, **when** something fails (no engine, no model), **then** the interface names the missing thing and the one action that fixes it.
+
+## Requirements
+
+- **FR-001**: - **FR-001**: A template is a project JSON with a name, a description, a BPM, lanes and clips, shipped with the app.
+- **FR-002**: - **FR-002**: The first run can be skipped and is never shown again.
+- **FR-003**: - **FR-003**: Every empty state has a primary action and one sentence of why.
+- **FR-004**: - **FR-004**: The docs page is reachable from the help button and from every empty state.
+- **FR-005**: - **FR-005**: Onboarding works with no engine and no model.
+
+## Out of scope
+
+- Features owned by other milestones; cross-references only.
+- A rewrite of the Vue interface or the engine.
+
+## Success criteria
+
+- The stories above are demonstrated in the running app, with a screenshot or a test for each.
+- The milestone is marked done in `specs/ROADMAP.md` with the version it shipped in.
