@@ -111,6 +111,7 @@
   .q b { display: block; margin-bottom: 6px; }
   .q span { color: var(--dim); font-size: 13.5px; }
 
+  .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid #0004; vertical-align: -1px; margin-right: 6px; }
   footer { border-top: 1px solid var(--line); margin-top: 60px; padding-top: 18px; color: var(--faint); font-size: 12.5px; }
 </style>
 </head>
@@ -358,6 +359,46 @@
 <div class="q"><b>Write / Mix — decided: one screen, a switch.</b><span>The view re-renders in place; no second window and no second copy of the project state. The mode is remembered per person and per project. <i>(Owner, in review.)</i></span></div>
 <div class="q"><b>Sections — decided: a range with its own mix overrides.</b><span>Sections name ranges and can carry per-lane volume and mute for their bars; clips stay global, so moving a section moves the clips that start inside it and playback can never break. <i>(Owner, agreeing with the review's call.)</i></span></div>
 <div class="q"><b>The agent hears — decided: build it.</b><span>Not a metaphor: after a render, the engine analyses the WAV it already produced (integrated loudness, true peak, band energy over time) and a <code>daw_analyse</code> tool returns that as words and numbers, so the agent can say “the chorus is 3 dB louder but 2 dB duller” and act on it. It is milestone 008, not a stretch goal. <i>(Owner: “if it's technically possible, let's do it.”)</i></span></div>
+
+<h2><span class="n">08</span>The visual language (0.3.2)</h2>
+<p class="lede">The review's other note was blunter than the layout: <i>it looks so obviously AI that trust drops.</i> Fair. The violet-to-pink gradient on blue-black is the house style of every AI demo. This is the replacement — an instrument's palette, the operating system's own type, and three themes the person chooses.</p>
+
+<h3>Five tells, removed</h3>
+<div class="principles">
+  <div class="principle"><b>1 · The violet→pink gradient</b><span>Gone from the chrome. Flat amber fills; the logo keeps its gradient because a mark may be louder than a button.</span></div>
+  <div class="principle"><b>2 · Blue-black + neon</b><span>Warm graphite in dark, warm paper in light. Ambient temperature, not a server room.</span></div>
+  <div class="principle"><b>3 · Inter everywhere</b><span>The system UI face: SF Pro on macOS, Segoe on Windows. It reads native, like GarageBand does.</span></div>
+  <div class="principle"><b>4 · Glow and uniform cards</b><span>1 px borders, tone for separation, shadow only on things that float.</span></div>
+  <div class="principle"><b>5 · A rainbow of clips</b><span>Muted material tones — plum, steel, moss, brass, clay — so the timeline reads as a score.</span></div>
+</div>
+
+<h3>Before → after</h3>
+<div class="split">
+  <figure><img src="assets/home.png" alt="Home before, violet gradient on blue-black" style="opacity:.92"><figcaption>Before: violet accent, Inter, glow, blue-black.</figcaption></figure>
+  <figure><img src="assets/home-dark.png" alt="Home after, warm graphite and amber" style="opacity:.92"><figcaption>After, dark: graphite, amber, the system's type.</figcaption></figure>
+</div>
+<figure style="margin-top:14px"><img src="assets/home-light.png" alt="Home in the light theme"><figcaption>After, light (the new default when the system is light): warm paper, same signal amber.</figcaption></figure>
+
+<h3>Tokens</h3>
+<table>
+  <tr><th>Token</th><th>Dark</th><th>Light</th><th>Used for</th></tr>
+  <tr><td><b>bg</b></td><td><span class="sw" style="background:#121110"></span> #121110</td><td><span class="sw" style="background:#f5f2ea"></span> #f5f2ea</td><td>the page</td></tr>
+  <tr><td><b>panel</b></td><td><span class="sw" style="background:#1a1816"></span> #1a1816</td><td><span class="sw" style="background:#fffcf5"></span> #fffcf5</td><td>cards, lanes, the console</td></tr>
+  <tr><td><b>panel-2</b></td><td><span class="sw" style="background:#221f1c"></span> #221f1c</td><td><span class="sw" style="background:#ece7dc"></span> #ece7dc</td><td>wells, inputs, hover</td></tr>
+  <tr><td><b>border</b></td><td><span class="sw" style="background:#36322c"></span> #36322c</td><td><span class="sw" style="background:#d6cfc2"></span> #d6cfc2</td><td>1 px lines</td></tr>
+  <tr><td><b>text / dim</b></td><td><span class="sw" style="background:#f2ede4"></span> #f2ede4 · #a9a196</td><td><span class="sw" style="background:#1f1c17"></span> #1f1c17 · #5d574c</td><td>type</td></tr>
+  <tr><td><b>signal</b></td><td><span class="sw" style="background:#e0a252"></span> #e0a252</td><td><span class="sw" style="background:#a5650f"></span> #a5650f</td><td>active, selection, focus</td></tr>
+  <tr><td><b>fills</b></td><td><span class="sw" style="background:#9a5b12"></span> #9a5b12</td><td><span class="sw" style="background:#8a5410"></span> #8a5410</td><td>white-on-amber buttons</td></tr>
+</table>
+<div class="note"><b>Themes.</b> System, Dark, Light — in Models and settings, applied before the first paint, remembered per browser. System follows the OS live. The palette is in <code>frontend/src/style.css</code>; the switch is <code>frontend/src/theme.ts</code>.</div>
+
+<h3>Also done</h3>
+<ul>
+  <li><b>Type:</b> system UI + tabular mono for time/BPM/bars — the one thing taken from Winamp.</li>
+  <li><b>Track colours:</b> retuned to ten muted tones; a project no longer looks like a pride flag of defaults.</li>
+  <li><b>Radius and borders:</b> 8 px controls, 1 px lines, shadow only on what floats.</li>
+</ul>
+<p class="lede" style="margin-top:14px">Next in the visual track: a proper icon set (the current one is a mix of strokes), a motion pass on the transport and the playhead, and a light-theme contrast audit of the editor's waveforms.</p>
 
 <footer>
   ACRYLDAW · design review 01 · written from <code>specs/001-daw-refactor-improvements-and-tech-debt/</code> · annotate anything on this page; the notes come back as a spec update. Screenshots: the running studio, 0.3.0.
