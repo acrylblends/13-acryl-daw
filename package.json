@@ -1,6 +1,6 @@
 {
   "name": "acryldaw",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "imports": {
@@ -76,7 +76,7 @@
     "@deepseek-ai/libreoffice-kit-win32-arm64": "npm:@acryldev/absent@1.0.1",
     "@deepseek-ai/libreoffice-kit-win32-x64": "npm:@acryldev/absent@1.0.1"
   },
-  "description": "ACRYLDAW — the studio an agent can play: a local music studio as an ACRYL Blend.",
+  "description": "ACRYLDAW \u2014 the studio an agent can play: a local music studio as an ACRYL Blend.",
   "keywords": [
     "acrylblends-blend",
     "acrylblends-category-media",
