@@ -18,6 +18,7 @@ import { TRACK_COLORS } from '../../utils/trackColors'
 import { detectBpm } from '../../audio/bpmDetector'
 import * as tracksApi from '../../api/tracks'
 import ChannelStrip from '../../components/shared/ChannelStrip.vue'
+import { loadPresets, savePreset, removePreset, type ChannelPreset } from '../../audio/channelPresets'
 import TimelineLane from '../../components/editor/TimelineLane.vue'
 import LibraryPicker from '../../components/editor/LibraryPicker.vue'
 import EditorHelpModal from '../../components/editor/EditorHelpModal.vue'
@@ -456,6 +457,30 @@ function readRulerMode(): RulerMode {
 const rulerMode = ref<RulerMode>(readRulerMode())
 
 // ---- sections: named spans of the song (Intro, Verse, Chorus) ----
+// ---- channel presets: a chain saved once, applied anywhere ----
+const presets = ref<ChannelPreset[]>(loadPresets())
+const presetId = ref('')
+
+function applyPreset(id: string): void {
+  const preset = presets.value.find((p) => p.id === id)
+  if (!preset || !selectedLane.value) return
+  store.updateLaneSettings(selectedLane.value.id, structuredClone(preset.settings), false)
+  store.commitSnapshot()
+}
+
+function saveCurrentAsPreset(): void {
+  if (!selectedLane.value) return
+  const name = window.prompt(t('editor.presetName'), `${selectedLane.value.name} chain`)
+  if (!name) return
+  presets.value = savePreset(name, selectedLane.value.settings)
+  presetId.value = presets.value.find((p) => p.name === name.trim())?.id ?? ''
+}
+
+function deletePreset(id: string): void {
+  presets.value = removePreset(id)
+  if (presetId.value === id) presetId.value = ''
+}
+
 const sections = computed(() => store.project.sections ?? [])
 const selectedSectionId = ref<string | null>(null)
 const renamingSectionId = ref<string | null>(null)
@@ -1736,6 +1761,22 @@ onBeforeRouteLeave((_to, _from, next) => {
           <div class="flex min-w-0 flex-1 gap-4" :class="placeOf('mixer') === 'right' ? 'flex-col' : 'items-start'">
             <!-- Left sidebar (Channel Strip) -->
             <div class="flex-1 min-w-0 flex flex-col gap-2">
+              <!-- Presets: a chain saved once, applied to the channel that is selected -->
+              <div v-if="selectedLane" class="flex min-w-0 items-center gap-1.5">
+                <select
+                  :value="presetId" class="min-w-0 flex-1 rounded-lg border border-border bg-panel-2 px-2 py-1 text-xs text-text"
+                  :aria-label="t('editor.presets')" @change="presetId = ($event.target as HTMLSelectElement).value; applyPreset(presetId)"
+                >
+                  <option value="">{{ t('editor.presets') }}</option>
+                  <option v-for="p in presets" :key="p.id" :value="p.id">{{ p.name }}</option>
+                </select>
+                <button type="button" class="shrink-0 rounded-lg border border-border px-2 py-1 text-xs text-text-dim hover:text-text" :title="t('editor.savePreset')" @click="saveCurrentAsPreset">{{ t('editor.savePreset') }}</button>
+                <button
+                  v-if="presetId && !presets.find((p) => p.id === presetId)?.builtIn" type="button"
+                  class="shrink-0 rounded-lg border border-border px-2 py-1 text-xs text-text-dim hover:text-status-failed"
+                  :aria-label="t('editor.deletePreset')" @click="deletePreset(presetId)"
+                >×</button>
+              </div>
               <ChannelStrip
                 v-if="selectedLane"
                 :model-value="selectedLane.settings"

@@ -1274,6 +1274,10 @@ export default {
   },
   editor: {
     sections: 'Sections',
+    presets: 'Preset',
+    savePreset: 'Save chain',
+    deletePreset: 'Delete this preset',
+    presetName: 'Name this chain',
     addSection: 'Add a section at the playhead',
     removeSection: 'Remove this section',
     noSections: 'No sections yet, + adds four bars at the playhead',

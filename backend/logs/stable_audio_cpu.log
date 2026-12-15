@@ -10,3 +10,9 @@ No module named 'flash_attn'
 flash_attn varlen/bert_padding not available, disabling varlen attention
 Loading weights:   0%|          | 0/134 [00:00<?, ?it/s]Loading weights: 100%|██████████| 134/134 [00:00<00:00, 36691.26it/s]
 2026-12-15 16:16:34,416 sa3.engine INFO loaded small-sfx-base in 5.4s
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [14470]
+/Users/musichen/.local/share/uv/python/cpython-3.12-macos-aarch64-none/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
