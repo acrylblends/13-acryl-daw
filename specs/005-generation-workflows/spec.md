@@ -53,11 +53,11 @@ Train a LoRA on selected tracks, and see its progress as part of the create flow
 
 ## Requirements
 
-- **FR-001**: - **FR-001**: A generation request stores engine, model, seed, prompt, lyrics and reference in the job, and the library keeps them.
-- **FR-002**: - **FR-002**: Candidates are takes of one job; promoting one keeps the others reachable.
-- **FR-003**: - **FR-003**: Prompt history is searchable by text and filterable by engine.
-- **FR-004**: - **FR-004**: A reference (audio to audio) can be a library track, a lane, or a selection of the timeline.
-- **FR-005**: - **FR-005**: LoRA training is a job with progress, logs and a resulting style usable from Create.
+- **FR-001**: A generation request stores engine, model, seed, prompt, lyrics and reference in the job, and the library keeps them.
+- **FR-002**: Candidates are takes of one job; promoting one keeps the others reachable.
+- **FR-003**: Prompt history is searchable by text and filterable by engine.
+- **FR-004**: A reference (audio to audio) can be a library track, a lane, or a selection of the timeline.
+- **FR-005**: LoRA training is a job with progress, logs and a resulting style usable from Create.
 
 ## Out of scope
 

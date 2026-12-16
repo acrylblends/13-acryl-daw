@@ -53,11 +53,11 @@ Timeline, mixer and header mirror correctly; nothing overlaps at 200% zoom.
 
 ## Requirements
 
-- **FR-001**: - **FR-001**: A shortcut registry with a help sheet (press `?`) and per-action entries.
-- **FR-002**: - **FR-002**: Visible focus rings on every interactive element, including custom sliders and the timeline.
-- **FR-003**: - **FR-003**: ARIA roles for the transport, the lane list and the mixer; the playhead is an `aria-live` status.
-- **FR-004**: - **FR-004**: 200% zoom and 1440×900 both work; no horizontal scroll at 1280 wide.
-- **FR-005**: - **FR-005**: RTL is tested on one Arabic and one Hebrew session.
+- **FR-001**: A shortcut registry with a help sheet (press `?`) and per-action entries.
+- **FR-002**: Visible focus rings on every interactive element, including custom sliders and the timeline.
+- **FR-003**: ARIA roles for the transport, the lane list and the mixer; the playhead is an `aria-live` status.
+- **FR-004**: 200% zoom and 1440×900 both work; no horizontal scroll at 1280 wide.
+- **FR-005**: RTL is tested on one Arabic and one Hebrew session.
 
 ## Out of scope
 

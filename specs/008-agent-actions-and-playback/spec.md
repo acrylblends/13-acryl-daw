@@ -59,11 +59,11 @@ The agent renders a section, reads its loudness and spectrum, and reports what c
 
 ## Requirements
 
-- **FR-001**: - **FR-001**: `daw_play`, `daw_stop`, `daw_loop` act through the door on the open page; they fail with a clear message when no page is open.
-- **FR-002**: - **FR-002**: Write tools return `{kind: 'project', id, name, bars, lanes}` and the chat renders a card.
-- **FR-003**: - **FR-003**: Undo groups an agent's edits into one step per message.
-- **FR-004**: - **FR-004**: Slash commands are declared by the tools plugin and shown in the composer.
-- **FR-005**: - **FR-005**: A `daw_analyse` tool reads the last render's WAV (integrated loudness, true peak, per-band energy over time) and answers with numbers and a sentence, so the agent can compare two sections or two versions.
+- **FR-001**: `daw_play`, `daw_stop`, `daw_loop` act through the door on the open page; they fail with a clear message when no page is open.
+- **FR-002**: Write tools return `{kind: 'project', id, name, bars, lanes}` and the chat renders a card.
+- **FR-003**: Undo groups an agent's edits into one step per message.
+- **FR-004**: Slash commands are declared by the tools plugin and shown in the composer.
+- **FR-005**: A `daw_analyse` tool reads the last render's WAV (integrated loudness, true peak, per-band energy over time) and answers with numbers and a sentence, so the agent can compare two sections or two versions.
 - **FR-006**: The analysis is the engine's (Python, on the rendered file), not the page's; it works when the page is closed.
 
 ## Out of scope

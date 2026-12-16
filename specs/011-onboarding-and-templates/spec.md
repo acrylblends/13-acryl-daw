@@ -55,11 +55,11 @@ Projects, library and samples empty states name the action and offer it.
 
 ## Requirements
 
-- **FR-001**: - **FR-001**: A template is a project JSON with a name, a description, a BPM, lanes and clips, shipped with the app.
-- **FR-002**: - **FR-002**: The first run can be skipped and is never shown again.
-- **FR-003**: - **FR-003**: Every empty state has a primary action and one sentence of why.
-- **FR-004**: - **FR-004**: The docs page is reachable from the help button and from every empty state.
-- **FR-005**: - **FR-005**: Onboarding works with no engine and no model.
+- **FR-001**: A template is a project JSON with a name, a description, a BPM, lanes and clips, shipped with the app.
+- **FR-002**: The first run can be skipped and is never shown again.
+- **FR-003**: Every empty state has a primary action and one sentence of why.
+- **FR-004**: The docs page is reachable from the help button and from every empty state.
+- **FR-005**: Onboarding works with no engine and no model.
 - **FR-006**: "Show me" plays the 40-second tour in place and then offers to do the same thing on the person's own project.
 - **FR-007**: Write mode shows at most seven controls at rest; the count is checked in the onboarding test.
 

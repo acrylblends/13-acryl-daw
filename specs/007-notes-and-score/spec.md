@@ -53,11 +53,11 @@ A printable staff and a MusicXML file with the lyrics attached.
 
 ## Requirements
 
-- **FR-001**: - **FR-001**: The staff and the piano roll edit the same note data; a change in one shows in the other.
-- **FR-002**: - **FR-002**: MIDI import maps tracks to lanes and keeps tempo changes as a tempo map (milestone 003).
-- **FR-003**: - **FR-003**: MIDI and MusicXML export support selection, lane, section and whole project.
-- **FR-004**: - **FR-004**: Lyrics are attached to notes and survive both exports.
-- **FR-005**: - **FR-005**: A score theme (paper-like) exists for print.
+- **FR-001**: The staff and the piano roll edit the same note data; a change in one shows in the other.
+- **FR-002**: MIDI import maps tracks to lanes and keeps tempo changes as a tempo map (milestone 003).
+- **FR-003**: MIDI and MusicXML export support selection, lane, section and whole project.
+- **FR-004**: Lyrics are attached to notes and survive both exports.
+- **FR-005**: A score theme (paper-like) exists for print.
 
 ## Out of scope
 

@@ -53,11 +53,11 @@ A reverb and a delay bus that channels send to, with a return channel.
 
 ## Requirements
 
-- **FR-001**: - **FR-001**: Meters are page-side, fed from the playing graph and from the offline render.
-- **FR-002**: - **FR-002**: A preset is a JSON of the channel chain with a name and a category, stored by the engine.
-- **FR-003**: - **FR-003**: Two sends (A: reverb, B: delay) with per-channel amounts and return channels in the mixer.
-- **FR-004**: - **FR-004**: The master reports integrated LUFS and true peak for the last render.
-- **FR-005**: - **FR-005**: Bypass per effect, A/B compare, and a mono check button.
+- **FR-001**: Meters are page-side, fed from the playing graph and from the offline render.
+- **FR-002**: A preset is a JSON of the channel chain with a name and a category, stored by the engine.
+- **FR-003**: Two sends (A: reverb, B: delay) with per-channel amounts and return channels in the mixer.
+- **FR-004**: The master reports integrated LUFS and true peak for the last render.
+- **FR-005**: Bypass per effect, A/B compare, and a mono check button.
 
 ## Out of scope
 

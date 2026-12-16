@@ -53,11 +53,11 @@ The desktop build checks for a new release and updates with the user's consent.
 
 ## Requirements
 
-- **FR-001**: - **FR-001**: The release workflow builds the interface, the registry entry and the installers from the same commit.
-- **FR-002**: - **FR-002**: The desktop shell bundles the engine's Python environment or provisions it on first run with a visible progress state.
-- **FR-003**: - **FR-003**: Builds are signed (macOS notarised, Windows signed) and the process is documented.
-- **FR-004**: - **FR-004**: Auto-update is opt-in and never interrupts a session.
-- **FR-005**: - **FR-005**: The desktop menus expose the app's real actions (new project, export, open docs).
+- **FR-001**: The release workflow builds the interface, the registry entry and the installers from the same commit.
+- **FR-002**: The desktop shell bundles the engine's Python environment or provisions it on first run with a visible progress state.
+- **FR-003**: Builds are signed (macOS notarised, Windows signed) and the process is documented.
+- **FR-004**: Auto-update is opt-in and never interrupts a session.
+- **FR-005**: The desktop menus expose the app's real actions (new project, export, open docs).
 
 ## Out of scope
 

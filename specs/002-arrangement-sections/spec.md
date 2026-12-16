@@ -53,11 +53,11 @@ Duplicating or moving a section moves the clips it owns and keeps the song playa
 
 ## Requirements
 
-- **FR-001**: - **FR-001**: A section is a named range in bars with an id and an optional colour.
-- **FR-002**: - **FR-002**: Sections never overlap; the end of one is the start of the next, except gaps a person leaves.
-- **FR-003**: - **FR-003**: Duplicate / move / delete operate on a section and every clip that starts inside it.
-- **FR-004**: - **FR-004**: A section can override lane volume and mute for its range only (rendered on export).
-- **FR-005**: - **FR-005**: The agent gets `daw_sections`, `daw_add_section`, `daw_set_section` tools, and `daw_sketch` writes sections, not one flat block.
+- **FR-001**: A section is a named range in bars with an id and an optional colour.
+- **FR-002**: Sections never overlap; the end of one is the start of the next, except gaps a person leaves.
+- **FR-003**: Duplicate / move / delete operate on a section and every clip that starts inside it.
+- **FR-004**: A section can override lane volume and mute for its range only (rendered on export).
+- **FR-005**: The agent gets `daw_sections`, `daw_add_section`, `daw_set_section` tools, and `daw_sketch` writes sections, not one flat block.
 
 ## Out of scope
 

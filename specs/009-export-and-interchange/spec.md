@@ -53,11 +53,11 @@ DAWproject, MIDI and stems in one action, with a README that names the tempo and
 
 ## Requirements
 
-- **FR-001**: - **FR-001**: Offline render runs in a worker (or an OfflineAudioContext in a worker-owned page) so the UI stays responsive.
-- **FR-002**: - **FR-002**: A render job has progress, cancel and a result in the library.
-- **FR-003**: - **FR-003**: Loudness normalisation with true-peak limiting is an export option, off by default.
-- **FR-004**: - **FR-004**: Batch export: all sections, all stems, all selected tracks.
-- **FR-005**: - **FR-005**: Every export writes metadata (title, artist, BPM, key, engine and model used).
+- **FR-001**: Offline render runs in a worker (or an OfflineAudioContext in a worker-owned page) so the UI stays responsive.
+- **FR-002**: A render job has progress, cancel and a result in the library.
+- **FR-003**: Loudness normalisation with true-peak limiting is an export option, off by default.
+- **FR-004**: Batch export: all sections, all stems, all selected tracks.
+- **FR-005**: Every export writes metadata (title, artist, BPM, key, engine and model used).
 
 ## Out of scope
 

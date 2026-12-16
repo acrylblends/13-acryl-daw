@@ -53,11 +53,11 @@ A diagnostics panel: voices, buffers, memory, render time, the audio device.
 
 ## Requirements
 
-- **FR-001**: - **FR-001**: Long audio is streamed from the engine with a ring buffer instead of fully decoded.
-- **FR-002**: - **FR-002**: Stretched buffers are keyed by (source, original BPM, project BPM) and cached on disk.
-- **FR-003**: - **FR-003**: The offline render reuses the live graph's nodes rather than building a parallel one.
-- **FR-004**: - **FR-004**: A diagnostics panel reports buffer size, voice count, memory and last render time.
-- **FR-005**: - **FR-005**: A performance budget is tested in CI (render 60 seconds of a synthetic project under N seconds).
+- **FR-001**: Long audio is streamed from the engine with a ring buffer instead of fully decoded.
+- **FR-002**: Stretched buffers are keyed by (source, original BPM, project BPM) and cached on disk.
+- **FR-003**: The offline render reuses the live graph's nodes rather than building a parallel one.
+- **FR-004**: A diagnostics panel reports buffer size, voice count, memory and last render time.
+- **FR-005**: A performance budget is tested in CI (render 60 seconds of a synthetic project under N seconds).
 
 ## Out of scope
 
@@ -68,3 +68,19 @@ A diagnostics panel: voices, buffers, memory, render time, the audio device.
 
 - The stories above are demonstrated in the running app, with a screenshot or a test for each.
 - The milestone is marked done in `specs/ROADMAP.md` with the version it shipped in.
+
+## Shipped so far
+
+- **0.9.14** Diagnostics drawer: audio context state, sample rate, base latency, lanes, clips, MIDI notes, sections, duration, last render time.
+- **0.9.15** Warp cache: stretched buffers keyed by (source, original BPM, project BPM) in IndexedDB.
+- **0.10.2** Non-blocking encode: WAV/MP3 written in slices with yields.
+- **0.11.5** Render reuse: the last offline render is kept with a signature of the project, so a repeat export of an unchanged project does not render again.
+
+## Design note on FR-003
+
+A Web Audio node belongs to exactly one `BaseAudioContext`; an `OfflineAudioContext` cannot share the live graph's nodes. What the render does share is the **graph builder** (`buildTimelineGraph` + `applyChannelSettings`) and the **decoded buffers** (passed by reference, never copied). "Reuse" at the application level is the last render kept by signature (0.11.5): settings/notes/sections/tempo changes change the signature; loudness and format are applied after the render and so do not.
+
+## Open
+
+- FR-001 streaming for long files (a larger change: media element + ring buffer instead of full `decodeAudioData`).
+- FR-005 a render budget in CI (a browser render cannot run in the node test runner; a local Playwright bench would be the place).

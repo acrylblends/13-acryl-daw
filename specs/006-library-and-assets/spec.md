@@ -53,11 +53,11 @@ Search by waveform similarity, tags, engine, favourites, and a folder tree that 
 
 ## Requirements
 
-- **FR-001**: - **FR-001**: Every asset has an id, a type, a duration and a source (upload, generation, sample, stem, editor render).
-- **FR-002**: - **FR-002**: Drag and drop from the library to a lane or to the timeline creates a clip; drop position snaps.
-- **FR-003**: - **FR-003**: Reverse usage lookup (asset → projects) is served by the engine.
-- **FR-004**: - **FR-004**: A folder tree exists beside collections; a track can live in both.
-- **FR-005**: - **FR-005**: Regenerate takes the original job's prompt and parameters and submits a new candidate.
+- **FR-001**: Every asset has an id, a type, a duration and a source (upload, generation, sample, stem, editor render).
+- **FR-002**: Drag and drop from the library to a lane or to the timeline creates a clip; drop position snaps.
+- **FR-003**: Reverse usage lookup (asset → projects) is served by the engine.
+- **FR-004**: A folder tree exists beside collections; a track can live in both.
+- **FR-005**: Regenerate takes the original job's prompt and parameters and submits a new candidate.
 
 ## Out of scope
 
