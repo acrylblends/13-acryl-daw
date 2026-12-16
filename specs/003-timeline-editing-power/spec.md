@@ -53,11 +53,11 @@ A lane for volume, pan, filter or send, drawn with the mouse, heard immediately.
 
 ## Requirements
 
-- **FR-001**: - **FR-001**: A take is a clip variant on a lane; comping cuts between them with equal-power crossfades.
-- **FR-002**: - **FR-002**: Quantize is non-destructive (a clip-level offset, not a rewrite of the source) and undoable.
-- **FR-003**: - **FR-003**: A tempo map replaces the single BPM: tempo points, constant or ramped, and the grid follows.
-- **FR-004**: - **FR-004**: Automation lanes are per-parameter, sample-accurate in the offline render, and visible in the mixer.
-- **FR-005**: - **FR-005**: Ripple edit (delete time) is available on a section or a selection.
+- **FR-001**: A take is a clip variant on a lane; comping cuts between them with equal-power crossfades.
+- **FR-002**: Quantize is non-destructive (a clip-level offset, not a rewrite of the source) and undoable.
+- **FR-003**: A tempo map replaces the single BPM: tempo points, constant or ramped, and the grid follows.
+- **FR-004**: Automation lanes are per-parameter, sample-accurate in the offline render, and visible in the mixer.
+- **FR-005**: Ripple edit (delete time) is available on a section or a selection.
 - **FR-006**: Write mode holds at most seven controls at rest; the rest live in Mix or behind one "More" per area, remembered per person.
 
 ## Out of scope
@@ -69,3 +69,19 @@ A lane for volume, pan, filter or send, drawn with the mouse, heard immediately.
 
 - The stories above are demonstrated in the running app, with a screenshot or a test for each.
 - The milestone is marked done in `specs/ROADMAP.md` with the version it shipped in.
+
+## Shipped so far
+
+- **0.10.1** Quantize (Q): a pure `quantizeNotes` snaps a MIDI clip's starts and lengths to sixteenths, with a strength; the clip offset is non-destructive because the notes are copied, never the source audio.
+- **0.10.2** Non-blocking encode (slices for WAV/MP3).
+- **0.10.3** Copy/paste of a clip (Ctrl+C / Ctrl+V).
+- **0.10.4** Ripple edit: a toggle; deleting a clip closes the gap for the later clips on the lane.
+- **0.10.5** Volume automation lanes: per-lane points, linear between them, stepped at section boundaries; drawn as a strip under each lane and heard in playback and the render.
+
+## Design note: the tempo map is a separate build
+
+The project stores **seconds** (`timelineStart`, `trimStart`, note `startSec`) and one `bpm`; the grid and the section boundaries are derived from that bpm. A tempo map (tempo points, constant or ramped, with the grid following) therefore cannot be added as a field: every clip start, note start and section edge would have to be anchored in **beats** with a conversion on load and on save, and the engine would have to schedule per tempo segment (`barSec` is a single number in `scheduleTimeline`, `timelineEngine.ts`).
+
+That is a migration, not a slice: old projects would need `beats = seconds * bpm / 240` per clip/note/section, and round-tripping would be lossy for audio that was placed by ear. Until a person needs a mid-song tempo change, the single tempo stays; quantize, automation and ripple are already in place on top of it.
+
+Comping (FR-001) is blocked on recording: there is no take recorder in the studio yet; a take is a library track, and the comping UI would have to invent takes first.
