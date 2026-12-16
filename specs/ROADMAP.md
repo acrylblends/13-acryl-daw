@@ -17,4 +17,4 @@ One row per milestone. A milestone is a folder in `specs/`; `001` is the standin
 | 011 | [Onboarding and templates](./011-onboarding-and-templates/spec.md) | planned | 0.4 | A first run that makes a song in a minute, and templates that teach. |
 | 012 | [Keyboard and accessibility](./012-keyboard-and-accessibility/spec.md) | planned | 0.6 | Every action on a key, every control labelled, RTL that holds. |
 | 013 | [Release and desktop](./013-release-and-desktop/spec.md) | planned | 0.7 | Signed installers, auto-update, a desktop build that is not a browser tab. |
-| 014 | [Music theory and Tonal](./014-tonal-theory/spec.md) | planned | 0.9 | Tonal (MIT) for key detection, chord naming, roman numerals, agent harmony. |
+| 014 | [Music theory and Tonal](./014-tonal-theory/spec.md) | **done** | 0.9: harmony engine, `/api/harmony`, Theory drawer, `daw_harmony` |
