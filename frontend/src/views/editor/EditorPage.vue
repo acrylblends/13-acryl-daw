@@ -1405,7 +1405,11 @@ onBeforeRouteLeave((_to, _from, next) => {
           <PlayIcon v-if="!store.playing" class="w-[13px] h-[13px]" />
           <PauseIcon v-else class="w-[13px] h-[13px]" />
         </button>
-        <span class="w-24 shrink-0 text-xs tabular-nums text-text-dim">{{ formatTime(store.playheadSec) }} / {{ formatTime(store.totalDuration) }}</span>
+        <!-- the readout: the one place the Winamp LCD idea survives — monospace, tabular, a quiet well -->
+        <span class="flex shrink-0 items-baseline gap-1 rounded-md border border-border/70 bg-panel-2 px-2 py-1 font-mono text-sm tabular-nums leading-none text-text">
+          <span>{{ formatTime(store.playheadSec) }}</span>
+          <span class="text-[11px] text-text-dim">/ {{ formatTime(store.totalDuration) }}</span>
+        </span>
         <label class="flex items-center gap-2 text-xs text-text-dim">
           {{ t('editor.zoom') }}
           <input
