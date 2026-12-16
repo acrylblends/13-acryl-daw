@@ -1286,6 +1286,7 @@ export default {
     addSection: 'Add a section at the playhead',
     removeSection: 'Remove this section',
     duplicateSection: 'Duplicate this section',
+    muteSection: 'Mute this section (every lane)',
     noSections: 'No sections yet, + adds four bars at the playhead',
     backToProjects: '← Back to projects',
     unsavedTitle: 'There are unsaved changes',

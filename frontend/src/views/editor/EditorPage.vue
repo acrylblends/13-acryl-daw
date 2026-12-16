@@ -466,7 +466,7 @@ function onLaneVolumeChange(v: Parameters<typeof store.updateLaneSettings>[1]) {
   if (sectionMix.value && selectedSectionId.value) {
     const section = sections.value.find((x) => x.id === selectedSectionId.value)
     if (section) {
-      section.overrides = { ...(section.overrides ?? {}), [lane.id]: { ...(section.overrides?.[lane.id] ?? {}), volume: v.volume } }
+      section.overrides = { ...(section.overrides ?? {}), [lane.id]: { ...(section.overrides?.[lane.id] ?? {}), volume: v.volume, muted: v.muted } }
       store.snapshot()
       return
     }
@@ -566,6 +566,16 @@ function addSection(): void {
   store.addSection(`Section ${sections.value.length + 1}`, start, end)
   store.project.loopRegion = { start, end, enabled: true }
   store.playheadSec = start
+}
+
+/** Silences (or brings back) every lane for this section only. */
+function toggleSectionMute(section: Section): void {
+  const laneIds = store.project.lanes.map((l) => l.id)
+  const anyUnmuted = laneIds.some((id) => !section.overrides?.[id]?.muted)
+  const overrides = { ...(section.overrides ?? {}) }
+  for (const id of laneIds) overrides[id] = { ...(overrides[id] ?? {}), muted: anyUnmuted }
+  section.overrides = overrides
+  store.snapshot()
 }
 
 function duplicateSection(section: Section): void {
@@ -1645,6 +1655,11 @@ onBeforeRouteLeave((_to, _from, next) => {
                       @keydown.enter.prevent="commitRename" @keydown.esc.prevent="renamingSectionId = null" @blur="commitRename"
                     >
                     <button v-else type="button" class="w-full min-w-0 truncate text-left text-[11px] font-medium" @click="onSectionClick(s)" @dblclick="startRename(s)">{{ s.name }}</button>
+                    <button
+                      v-if="selectedSectionId === s.id" type="button" class="ms-1 shrink-0 text-xs font-semibold text-text-dim hover:text-text"
+                      :aria-label="t('editor.muteSection')" :aria-pressed="store.project.lanes.every((l) => s.overrides?.[l.id]?.muted)"
+                      :title="t('editor.muteSection')" @click.stop="toggleSectionMute(s)"
+                    >M</button>
                     <button
                       v-if="selectedSectionId === s.id" type="button" class="ms-1 shrink-0 text-xs text-text-dim hover:text-text"
                       :aria-label="t('editor.duplicateSection')" :title="t('editor.duplicateSection')" @click.stop="duplicateSection(s)"

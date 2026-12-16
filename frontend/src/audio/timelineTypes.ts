@@ -42,6 +42,8 @@ export interface TimelineLane {
 export interface SectionOverride {
   /** Relative to the lane's own volume: 1 is the channel as it is, 0.5 is half. */
   volume?: number
+  /** Silent for this span, whatever the lane's own level. */
+  muted?: boolean
 }
 
 export interface Section {

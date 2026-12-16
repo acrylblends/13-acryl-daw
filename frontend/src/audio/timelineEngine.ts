@@ -75,8 +75,9 @@ export interface ScheduledClip {
 export function laneGainAt(base: number, sections: Section[] | undefined, laneId: string, atSec: number): number {
   if (!sections) return base
   const section = sections.find((s) => atSec >= s.startSec && atSec < s.endSec)
-  const factor = section?.overrides?.[laneId]?.volume
-  return typeof factor === 'number' && factor >= 0 ? base * factor : base
+  const override = section?.overrides?.[laneId]
+  if (override?.muted) return 0
+  return typeof override?.volume === 'number' && override.volume >= 0 ? base * override.volume : base
 }
 
 /** Writes a lane's gain at each section boundary (and at the start) so overrides are heard during playback. */
