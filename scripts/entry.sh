@@ -22,7 +22,7 @@ rsync -a \
 
 mkdir -p "$ENTRY/assets/logo"
 cp "$ROOT/assets/logo/acryldaw-logo-512.png" "$ENTRY/assets/logo/" 2>/dev/null || true
-rm -f "$ENTRY/frontend/.gitignore"
+find "$ENTRY" -name ".gitignore" -delete
 
 # The docs assets the registry page reads from docs/ (the portal itself lives in docs/).
 cp "$ROOT"/docs/screenshots/*.png "$ENTRY/docs/screenshots/" 2>/dev/null || true
