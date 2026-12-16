@@ -15,7 +15,7 @@ The honest list as of **0.12.6**. Every shipped feature has its version in `CHAN
 - **Render budget in CI (010, FR-005)** — a browser render cannot run in the node test runner; a local Playwright bench would be the place.
 - **Encode off the main thread (009)** — WAV/MP3 encoding yields between slices but still runs on the main thread.
 - **Reference from a timeline lane/selection (005, FR-004)** — a reference can be a library track or a file; not yet a lane or a selection.
-- **MIDI import mapping and tempo map (007, FR-002)** — a dropped `.mid` becomes one clip with its notes on one lane; tracks are not split one per lane and tempo changes are ignored.
+- **MIDI tempo map (007, FR-002)** — a multi-track `.mid` now becomes a lane per track (0.12.8); tempo changes inside the file are still ignored (single tempo, see 003).
 - **MusicXML/MIDI scope (007 FR-003 / 009)** — exports cover whole project, loop region, section, lane; not an arbitrary time selection.
 - **Seven-control count test (011, FR-007)** — the budget is a design rule in `DESIGN.md`, not a test.
 - **Locale rehearsal (012, FR-005)** — an Arabic/Hebrew session is not in the test set; the playhead is a slider by design (an `aria-live` moving readout would announce many times a second). 1280×720 and 720×450 were audited for horizontal overflow (0.12.7).
