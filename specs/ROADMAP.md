@@ -10,9 +10,9 @@ One row per milestone. A milestone is a folder in `specs/`; `001` is the standin
 | 004 | [Mixer pro](./004-mixer-pro/spec.md) | **done** | 0.5–0.8: meters, presets, shared reverb/delay sends | Presets, meters, sends, gain staging — a mixer that can be trusted. |
 | 005 | [Generation workflows](./005-generation-workflows/spec.md) | planned | 0.5 | Candidates, takes, prompt history, styles, LoRA without the wall of knobs. |
 | 006 | [Library and assets](./006-library-and-assets/spec.md) | **active** | 0.9 ✓ drawer, drag onto a lane, used-by + guarded delete; folders next | Samples, folders, dedupe, drag to timeline, regenerate. |
-| 007 | [Notes and score](./007-notes-and-score/spec.md) | **active** | 0.9 ✓ MIDI drop import; staff editing and round-trip next | Edit the staff, not only the piano roll; MIDI in and out. |
+| 007 | [Notes and score](./007-notes-and-score/spec.md) | **active** | 0.9 ✓ MIDI drop import + MIDI export of notes; staff editing next | Edit the staff, not only the piano roll; MIDI in and out. |
 | 008 | [Agent actions and playback](./008-agent-actions-and-playback/spec.md) | **active** | 0.5 ✓ analyse + move; play/stop and cards next | The agent plays, loops and arranges through tools — not only reads. |
-| 009 | [Export and interchange](./009-export-and-interchange/spec.md) | **active** | 0.9 ✓ loudness target, per-section batch; non-blocking render next | Stems, DAWproject, MIDI, MusicXML, loudness-normalised mixes. |
+| 009 | [Export and interchange](./009-export-and-interchange/spec.md) | **active** | 0.9 ✓ loudness, per-section batch, MIDI export; non-blocking render next | Stems, DAWproject, MIDI, MusicXML, loudness-normalised mixes. |
 | 010 | [Audio engine performance](./010-audio-engine-performance/spec.md) | planned | 0.6 | Big projects stay real-time; renders stop blocking the page. |
 | 011 | [Onboarding and templates](./011-onboarding-and-templates/spec.md) | **active** | 0.9 ✓ first-run card + templates; tour and empty states next | A first run that makes a song in a minute, and templates that teach. |
 | 012 | [Keyboard and accessibility](./012-keyboard-and-accessibility/spec.md) | planned | 0.6 | Every action on a key, every control labelled, RTL that holds. |
