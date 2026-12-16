@@ -5,7 +5,7 @@ One row per milestone. A milestone is a folder in `specs/`; `001` is the standin
 | # | Milestone | State | Ships in | Why |
 |---|---|---|---|---|
 | 001 | [Refactor, improvements and tech debt](./001-daw-refactor-improvements-and-tech-debt/spec.md) | **active** | continuous | The ledger: the agent-era cleanup, engine seams, and this round's UX review. |
-| 002 | [Arrangement sections](./002-arrangement-sections/spec.md) | **active** | 0.7 ✓ bar, loop, rename, move, per-section volume; per-section mute next | Intro/verse/chorus blocks, so a song is more than a row of clips. |
+| 002 | [Arrangement sections](./002-arrangement-sections/spec.md) | **active** | 0.7 ✓ bar, loop, rename, move, duplicate, per-section volume; per-section mute next | Intro/verse/chorus blocks, so a song is more than a row of clips. |
 | 003 | [Timeline editing power](./003-timeline-editing-power/spec.md) | planned | 0.4 | Comping, quantize, tempo map, automation lanes, ripple edits. |
 | 004 | [Mixer pro](./004-mixer-pro/spec.md) | **active** | 0.5 ✓ presets; meters and sends next | Presets, meters, sends, gain staging — a mixer that can be trusted. |
 | 005 | [Generation workflows](./005-generation-workflows/spec.md) | planned | 0.5 | Candidates, takes, prompt history, styles, LoRA without the wall of knobs. |

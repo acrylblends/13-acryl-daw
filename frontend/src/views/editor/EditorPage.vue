@@ -568,6 +568,11 @@ function addSection(): void {
   store.playheadSec = start
 }
 
+function duplicateSection(section: Section): void {
+  store.duplicateSection(section.id)
+  selectedSectionId.value = null
+}
+
 function removeSection(section: Section): void {
   if (selectedSectionId.value === section.id) selectedSectionId.value = null
   store.removeSection(section.id)
@@ -1640,6 +1645,10 @@ onBeforeRouteLeave((_to, _from, next) => {
                       @keydown.enter.prevent="commitRename" @keydown.esc.prevent="renamingSectionId = null" @blur="commitRename"
                     >
                     <button v-else type="button" class="w-full min-w-0 truncate text-left text-[11px] font-medium" @click="onSectionClick(s)" @dblclick="startRename(s)">{{ s.name }}</button>
+                    <button
+                      v-if="selectedSectionId === s.id" type="button" class="ms-1 shrink-0 text-xs text-text-dim hover:text-text"
+                      :aria-label="t('editor.duplicateSection')" :title="t('editor.duplicateSection')" @click.stop="duplicateSection(s)"
+                    >⧉</button>
                     <button
                       v-if="selectedSectionId === s.id" type="button" class="ms-1 shrink-0 text-xs text-text-dim hover:text-status-failed"
                       :aria-label="t('editor.removeSection')" :title="t('editor.removeSection')" @click.stop="removeSection(s)"
