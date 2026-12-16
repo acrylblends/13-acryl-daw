@@ -68,3 +68,7 @@ The desktop build checks for a new release and updates with the user's consent.
 
 - The stories above are demonstrated in the running app, with a screenshot or a test for each.
 - The milestone is marked done in `specs/ROADMAP.md` with the version it shipped in.
+
+## What replaced the old desktop app
+
+Removed in 0.11.0: the `desktop/` Electron wrapper from before the Blend conversion. The ACRYL frame provides the desktop shell (`npm run desktop` runs `@acryldev/desktop-shell`), its window and menu are visible to the door (`acryl window list`, `acryl menu list`), and the frontend's `window.acryldaw` bridge is optional — absent in the frame and in a browser, so nothing depends on it.
