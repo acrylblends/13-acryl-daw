@@ -14,7 +14,7 @@ One row per milestone. A milestone is a folder in `specs/`; `001` is the standin
 | 008 | [Agent actions and playback](./008-agent-actions-and-playback/spec.md) | **active** | 0.5 ✓ analyse + move; play/stop and cards next | The agent plays, loops and arranges through tools — not only reads. |
 | 009 | [Export and interchange](./009-export-and-interchange/spec.md) | **active** | 0.9 ✓ loudness target; batch and non-blocking next | Stems, DAWproject, MIDI, MusicXML, loudness-normalised mixes. |
 | 010 | [Audio engine performance](./010-audio-engine-performance/spec.md) | planned | 0.6 | Big projects stay real-time; renders stop blocking the page. |
-| 011 | [Onboarding and templates](./011-onboarding-and-templates/spec.md) | planned | 0.4 | A first run that makes a song in a minute, and templates that teach. |
+| 011 | [Onboarding and templates](./011-onboarding-and-templates/spec.md) | **active** | 0.9 ✓ first-run card + templates; tour and empty states next | A first run that makes a song in a minute, and templates that teach. |
 | 012 | [Keyboard and accessibility](./012-keyboard-and-accessibility/spec.md) | planned | 0.6 | Every action on a key, every control labelled, RTL that holds. |
 | 013 | [Release and desktop](./013-release-and-desktop/spec.md) | planned | 0.7 | Signed installers, auto-update, a desktop build that is not a browser tab. |
 | 014 | [Music theory and Tonal](./014-tonal-theory/spec.md) | **done** | 0.9: harmony engine, `/api/harmony`, Theory drawer, `daw_harmony` |
