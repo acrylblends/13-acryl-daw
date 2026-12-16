@@ -71,4 +71,4 @@ Train a LoRA on selected tracks, and see its progress as part of the create flow
 
 ## Status (0.11.x)
 
-**Largely shipped before the Blend conversion** — takes of a job with compare/promote (`TakeMenu`, `TakeRow`, `TakeCompare`), prompt styles, and LoRA training (`LoraTrainingPage`, `stores/loraTraining`). **Open:** a searchable prompt history (FR-003), reference selection from a timeline lane/selection (FR-004), showing a job's stored request fields.
+**Largely shipped before the Blend conversion** — takes of a job with compare/promote (`TakeMenu`, `TakeRow`, `TakeCompare`), prompt styles, and LoRA training (`LoraTrainingPage`, `stores/loraTraining`). **Shipped since:** prompt history — every prompt is recorded per engine (`prompts` table, `/api/prompts`), and the Create page's History dialog searches it by text, filters by engine, and puts a prompt back into its engine's form (0.12.5). **Open:** reference selection from a timeline lane/selection (FR-004), showing a job's stored request fields.
