@@ -7,9 +7,9 @@ One row per milestone. A milestone is a folder in `specs/`; `001` is the standin
 | 001 | [Refactor, improvements and tech debt](./001-daw-refactor-improvements-and-tech-debt/spec.md) | **active** | continuous | The ledger: the agent-era cleanup, engine seams, and this round's UX review. |
 | 002 | [Arrangement sections](./002-arrangement-sections/spec.md) | **active** | 0.7 ✓ bar, loop, rename, move, duplicate, per-section volume; per-section mute next | Intro/verse/chorus blocks, so a song is more than a row of clips. |
 | 003 | [Timeline editing power](./003-timeline-editing-power/spec.md) | planned | 0.4 | Comping, quantize, tempo map, automation lanes, ripple edits. |
-| 004 | [Mixer pro](./004-mixer-pro/spec.md) | **active** | 0.5 ✓ presets; meters and sends next | Presets, meters, sends, gain staging — a mixer that can be trusted. |
+| 004 | [Mixer pro](./004-mixer-pro/spec.md) | **done** | 0.5–0.8: meters, presets, shared reverb/delay sends | Presets, meters, sends, gain staging — a mixer that can be trusted. |
 | 005 | [Generation workflows](./005-generation-workflows/spec.md) | planned | 0.5 | Candidates, takes, prompt history, styles, LoRA without the wall of knobs. |
-| 006 | [Library and assets](./006-library-and-assets/spec.md) | **active** | 0.6 ✓ library drawer; drag and folders next | Samples, folders, dedupe, drag to timeline, regenerate. |
+| 006 | [Library and assets](./006-library-and-assets/spec.md) | **active** | 0.6 ✓ drawer; drag, folders and usage next | Samples, folders, dedupe, drag to timeline, regenerate. |
 | 007 | [Notes and score](./007-notes-and-score/spec.md) | planned | 0.6 | Edit the staff, not only the piano roll; MIDI in and out. |
 | 008 | [Agent actions and playback](./008-agent-actions-and-playback/spec.md) | **active** | 0.5 ✓ analyse + move; play/stop and cards next | The agent plays, loops and arranges through tools — not only reads. |
 | 009 | [Export and interchange](./009-export-and-interchange/spec.md) | planned | 0.5 | Stems, DAWproject, MIDI, MusicXML, loudness-normalised mixes. |
@@ -17,3 +17,4 @@ One row per milestone. A milestone is a folder in `specs/`; `001` is the standin
 | 011 | [Onboarding and templates](./011-onboarding-and-templates/spec.md) | planned | 0.4 | A first run that makes a song in a minute, and templates that teach. |
 | 012 | [Keyboard and accessibility](./012-keyboard-and-accessibility/spec.md) | planned | 0.6 | Every action on a key, every control labelled, RTL that holds. |
 | 013 | [Release and desktop](./013-release-and-desktop/spec.md) | planned | 0.7 | Signed installers, auto-update, a desktop build that is not a browser tab. |
+| 014 | [Music theory and Tonal](./014-tonal-theory/spec.md) | planned | 0.9 | Tonal (MIT) for key detection, chord naming, roman numerals, agent harmony. |
