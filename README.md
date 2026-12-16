@@ -110,6 +110,10 @@ cd frontend && npm run build   # rebuild the interface into frontend/dist
 
 `frontend/dist` is built, not committed. The studio row serves it and says what to run when it is missing.
 
+## Changelog
+
+The steps, one version at a time: [CHANGELOG.md](CHANGELOG.md).
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
