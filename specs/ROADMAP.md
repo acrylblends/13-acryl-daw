@@ -16,5 +16,5 @@ One row per milestone. A milestone is a folder in `specs/`; `001` is the standin
 | 010 | [Audio engine performance](./010-audio-engine-performance/spec.md) | planned | 0.6 | Big projects stay real-time; renders stop blocking the page. |
 | 011 | [Onboarding and templates](./011-onboarding-and-templates/spec.md) | **active** | 0.9 ✓ first-run card + templates; tour and empty states next | A first run that makes a song in a minute, and templates that teach. |
 | 012 | [Keyboard and accessibility](./012-keyboard-and-accessibility/spec.md) | **active** | 0.9 ✓ skip link + focus ring; shortcut sheet and RTL next | Every action on a key, every control labelled, RTL that holds. |
-| 013 | [Release and desktop](./013-release-and-desktop/spec.md) | planned | 0.7 | Signed installers, auto-update, a desktop build that is not a browser tab. |
+| 013 | [Release and desktop](./013-release-and-desktop/spec.md) | **active** | 0.9 ✓ tag → release workflow; installers and desktop menus next | Signed installers, auto-update, a desktop build that is not a browser tab. |
 | 014 | [Music theory and Tonal](./014-tonal-theory/spec.md) | **done** | 0.9: harmony engine, `/api/harmony`, Theory drawer, `daw_harmony` |
