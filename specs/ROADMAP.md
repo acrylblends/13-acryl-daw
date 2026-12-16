@@ -9,7 +9,7 @@ One row per milestone. A milestone is a folder in `specs/`; `001` is the standin
 | 003 | [Timeline editing power](./003-timeline-editing-power/spec.md) | planned | 0.4 | Comping, quantize, tempo map, automation lanes, ripple edits. |
 | 004 | [Mixer pro](./004-mixer-pro/spec.md) | **active** | 0.5 ✓ presets; meters and sends next | Presets, meters, sends, gain staging — a mixer that can be trusted. |
 | 005 | [Generation workflows](./005-generation-workflows/spec.md) | planned | 0.5 | Candidates, takes, prompt history, styles, LoRA without the wall of knobs. |
-| 006 | [Library and assets](./006-library-and-assets/spec.md) | planned | 0.4 | Samples, folders, dedupe, drag to timeline, regenerate. |
+| 006 | [Library and assets](./006-library-and-assets/spec.md) | **active** | 0.6 ✓ library drawer; drag and folders next | Samples, folders, dedupe, drag to timeline, regenerate. |
 | 007 | [Notes and score](./007-notes-and-score/spec.md) | planned | 0.6 | Edit the staff, not only the piano roll; MIDI in and out. |
 | 008 | [Agent actions and playback](./008-agent-actions-and-playback/spec.md) | **active** | 0.5 ✓ analyse + move; play/stop and cards next | The agent plays, loops and arranges through tools — not only reads. |
 | 009 | [Export and interchange](./009-export-and-interchange/spec.md) | planned | 0.5 | Stems, DAWproject, MIDI, MusicXML, loudness-normalised mixes. |

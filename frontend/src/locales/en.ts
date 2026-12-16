@@ -1274,6 +1274,9 @@ export default {
   },
   editor: {
     sections: 'Sections',
+    library: 'Library',
+    libraryHint: 'Click a track to place it on the selected lane at the playhead.',
+    libraryEmpty: 'Nothing in the library yet.',
     presets: 'Preset',
     savePreset: 'Save chain',
     deletePreset: 'Delete this preset',

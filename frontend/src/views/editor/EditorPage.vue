@@ -481,6 +481,43 @@ function deletePreset(id: string): void {
   if (presetId.value === id) presetId.value = ''
 }
 
+// ---- the library drawer: the rack, without leaving the project ----
+const libraryOpen = ref(false)
+const libraryTracks = ref<Awaited<ReturnType<typeof tracksApi.listTracks>>>([])
+const libraryLoading = ref(false)
+
+async function toggleLibrary(): Promise<void> {
+  libraryOpen.value = !libraryOpen.value
+  if (!libraryOpen.value || libraryTracks.value.length > 0) return
+  libraryLoading.value = true
+  try {
+    const all = await tracksApi.listTracks()
+    libraryTracks.value = [...all].sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at)).slice(0, 60)
+  } finally {
+    libraryLoading.value = false
+  }
+}
+
+/** Drops a library track onto the selected lane (or the first) at the playhead, snapped to the bar. */
+async function addLibraryTrack(track: { id: number; title: string; audio_url: string; duration_ms: number | null }): Promise<void> {
+  const lane = selectedLane.value ?? store.project.lanes[0]
+  if (!lane) return
+  const bar = barSec.value
+  const at = Math.max(0, Math.floor(store.playheadSec / bar) * bar)
+  {
+    store.addClip(lane.id, {
+      id: crypto.randomUUID(),
+      type: 'audio',
+      sourceUrl: track.audio_url,
+      sourceLabel: track.title,
+      timelineStart: at,
+      trimStart: 0,
+      trimEnd: track.duration_ms ? track.duration_ms / 1000 : 4,
+    })
+    store.selectedLaneId = lane.id
+  }
+}
+
 const sections = computed(() => store.project.sections ?? [])
 const selectedSectionId = ref<string | null>(null)
 const renamingSectionId = ref<string | null>(null)
@@ -1446,6 +1483,12 @@ onBeforeRouteLeave((_to, _from, next) => {
           <LoopIcon class="h-3.5 w-3.5 shrink-0" />
           {{ t('editor.loop') }}
         </button>
+        <button
+          type="button"
+          class="tg"
+          :aria-pressed="libraryOpen"
+          @click="toggleLibrary"
+        >{{ t('editor.library') }}</button>
 
         <div class="ml-auto flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
           <!-- Stereo Master Meter -->
@@ -1808,5 +1851,33 @@ onBeforeRouteLeave((_to, _from, next) => {
     />
     <EditorHotkeysModal :show="showHotkeys" @close="showHotkeys = false" />
     <AiArrangerGuide :open="showArrangerGuide" @close="showArrangerGuide = false" />
+
+    <!-- The library drawer: a rack on the right, one click to place a track on a lane -->
+    <aside
+      v-if="libraryOpen"
+      class="fixed bottom-4 right-4 top-24 z-40 flex w-80 flex-col overflow-hidden rounded-lg border border-border bg-panel shadow-xl"
+      role="dialog" :aria-label="t('editor.library')"
+    >
+      <div class="flex items-center justify-between border-b border-border px-3 py-2">
+        <span class="text-xs font-semibold uppercase tracking-wide text-text-dim">{{ t('editor.library') }}</span>
+        <button type="button" class="rounded px-1.5 text-sm text-text-dim hover:text-text" :aria-label="t('common.close')" @click="libraryOpen = false">✕</button>
+      </div>
+      <p class="px-3 py-2 text-[11px] leading-4 text-text-dim">{{ t('editor.libraryHint') }}</p>
+      <div class="min-h-0 flex-1 overflow-y-auto px-2 pb-2">
+        <p v-if="libraryLoading" class="px-2 py-3 text-xs text-text-dim">{{ t('common.loading') }}</p>
+        <button
+          v-for="track in libraryTracks" :key="track.id" type="button"
+          class="mb-1 flex w-full items-center gap-2 rounded-md border border-border/70 bg-panel-2/60 px-2 py-2 text-left hover:border-accent1/60"
+          :title="track.title" @click="addLibraryTrack(track)"
+        >
+          <span class="min-w-0 flex-1">
+            <span class="block truncate text-xs font-medium text-text">{{ track.title }}</span>
+            <span class="block text-[11px] text-text-dim">{{ track.duration_ms ? Math.round(track.duration_ms / 1000) + ' s' : track.model }}</span>
+          </span>
+          <span class="shrink-0 text-[11px] text-accent1-text">+ lane</span>
+        </button>
+        <p v-if="!libraryLoading && !libraryTracks.length" class="px-2 py-3 text-xs text-text-dim">{{ t('editor.libraryEmpty') }}</p>
+      </div>
+    </aside>
   </div>
 </template>
