@@ -1278,6 +1278,8 @@ export default {
     libraryHint: 'Click a track to place it on the selected lane at the playhead.',
     libraryEmpty: 'Nothing in the library yet.',
     presets: 'Preset',
+    sectionMix: 'This section',
+    sectionMixHint: 'When on, the volume slider writes this section only',
     savePreset: 'Save chain',
     deletePreset: 'Delete this preset',
     presetName: 'Name this chain',

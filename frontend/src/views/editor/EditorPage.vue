@@ -458,6 +458,22 @@ const rulerMode = ref<RulerMode>(readRulerMode())
 
 // ---- sections: named spans of the song (Intro, Verse, Chorus) ----
 // ---- channel presets: a chain saved once, applied anywhere ----
+// ---- per-section mix: when on and a section is selected, the volume slider edits that section's override ----
+const sectionMix = ref(false)
+function onLaneVolumeChange(v: Parameters<typeof store.updateLaneSettings>[1]) {
+  const lane = selectedLane.value
+  if (!lane) return
+  if (sectionMix.value && selectedSectionId.value) {
+    const section = sections.value.find((x) => x.id === selectedSectionId.value)
+    if (section) {
+      section.overrides = { ...(section.overrides ?? {}), [lane.id]: { ...(section.overrides?.[lane.id] ?? {}), volume: v.volume } }
+      store.snapshot()
+      return
+    }
+  }
+  store.updateLaneSettings(lane.id, v, false)
+}
+
 const presets = ref<ChannelPreset[]>(loadPresets())
 const presetId = ref('')
 
@@ -1809,6 +1825,10 @@ onBeforeRouteLeave((_to, _from, next) => {
                 </select>
                 <button type="button" class="shrink-0 rounded-lg border border-border px-2 py-1 text-xs text-text-dim hover:text-text" :title="t('editor.savePreset')" @click="saveCurrentAsPreset">{{ t('editor.savePreset') }}</button>
                 <button
+                  type="button" class="tg shrink-0" :aria-pressed="sectionMix" :disabled="!selectedSectionId"
+                  :title="t('editor.sectionMixHint')" @click="sectionMix = !sectionMix"
+                >{{ t('editor.sectionMix') }}</button>
+                <button
                   v-if="presetId && !presets.find((p) => p.id === presetId)?.builtIn" type="button"
                   class="shrink-0 rounded-lg border border-border px-2 py-1 text-xs text-text-dim hover:text-status-failed"
                   :aria-label="t('editor.deletePreset')" @click="deletePreset(presetId)"
@@ -1822,7 +1842,7 @@ onBeforeRouteLeave((_to, _from, next) => {
                 show-meter
                 :level="selectedLaneLevel.peak || 0"
                 :clipping="selectedLaneLevel.clipping || false"
-                @update:model-value="(v) => store.updateLaneSettings(selectedLane!.id, v, false)"
+                @update:model-value="onLaneVolumeChange"
                 @commit="store.commitSnapshot()"
                 @reset="store.updateLaneSettings(selectedLane!.id, defaultChannelSettings())"
               />
