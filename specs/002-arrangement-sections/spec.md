@@ -68,3 +68,9 @@ Duplicating or moving a section moves the clips it owns and keeps the song playa
 
 - The stories above are demonstrated in the running app, with a screenshot or a test for each.
 - The milestone is marked done in `specs/ROADMAP.md` with the version it shipped in.
+
+## Status (0.11.x)
+
+**Done.** The sections bar (click to loop the part, double-click to rename, `+` adds four bars, `⧉` duplicates with its clips and overrides, `M` mutes every lane for the section, `×` removes), per-section **volume** overrides written at every boundary in playback and in the export, and the agent's section tools (`daw_sections`, `daw_add_section`, `daw_set_section`, `daw_move_section`, `daw_duplicate_section`, `daw_section_mix`).
+
+Design note: sections name a span; clips stay global, so moving a section moves the clips that start inside it.

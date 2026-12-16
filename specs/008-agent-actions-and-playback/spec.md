@@ -75,3 +75,7 @@ The agent renders a section, reads its loudness and spectrum, and reports what c
 
 - The stories above are demonstrated in the running app, with a screenshot or a test for each.
 - The milestone is marked done in `specs/ROADMAP.md` with the version it shipped in.
+
+## Status (0.11.x)
+
+**Shipped:** `daw_analyse` (loudness, clipping, per-second shape, bands), `daw_play` / `daw_stop` through the door, the section tools, `daw_harmony`, `daw_mix` and `daw_section_mix`, `daw_sketch` in any scale, tempo and open-editor tools (22 in total). **Open:** Open/Play/Undo **result cards** — the chat renderer is the frame's, not the app's; the tools already return `{ id, name, open }` for it.

@@ -72,3 +72,7 @@ The desktop build checks for a new release and updates with the user's consent.
 ## What replaced the old desktop app
 
 Removed in 0.11.0: the `desktop/` Electron wrapper from before the Blend conversion. The ACRYL frame provides the desktop shell (`npm run desktop` runs `@acryldev/desktop-shell`), its window and menu are visible to the door (`acryl window list`, `acryl menu list`), and the frontend's `window.acryldaw` bridge is optional — absent in the frame and in a browser, so nothing depends on it.
+
+## Status (0.11.x)
+
+**Shipped:** a tag `v*` runs typecheck, tests and the interface build and publishes a GitHub release with notes from `CHANGELOG.md` and `docs/demo.mp4`; CI runs on `main`; the pre-Blend `desktop/` wrapper is removed — the ACRYL frame's `desktop-shell` is the desktop (see below). **Open (shell-owned):** signed installers, bundling the engine's Python environment, opt-in auto-update, and desktop menu items for the app's own actions (FR-002…005).

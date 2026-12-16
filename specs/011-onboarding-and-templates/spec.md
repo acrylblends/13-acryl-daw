@@ -72,3 +72,7 @@ Projects, library and samples empty states name the action and offer it.
 
 - The stories above are demonstrated in the running app, with a screenshot or a test for each.
 - The milestone is marked done in `specs/ROADMAP.md` with the version it shipped in.
+
+## Status (0.11.x)
+
+**Shipped:** three built-in templates, *Save template* / *Your templates*, a first-run card (three steps, skippable, remembered), empty states with actions and a docs link, a 25-second tour in the docs and the home page. **Open:** the tour's "then offer to do the same thing on the person's own project" step (FR-006) and the seven-control count test (FR-007).

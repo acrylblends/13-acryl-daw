@@ -68,3 +68,7 @@ A printable staff and a MusicXML file with the lyrics attached.
 
 - The stories above are demonstrated in the running app, with a screenshot or a test for each.
 - The milestone is marked done in `specs/ROADMAP.md` with the version it shipped in.
+
+## Status (0.11.x)
+
+**Shipped:** the piano-roll note editor on MIDI clips, dropping a `.mid` on a lane, MIDI export of the project's notes, and the score workspace for library note tracks (staff editing, chords, lyrics, MIDI/MusicXML import and export, a paper print theme). **Open:** opening an editor MIDI clip in the staff editor (round-trip is per library track, not per clip), MIDI tempo-map import (needs milestone 003), and selection/lane/section scope for MIDI/MusicXML export.

@@ -68,3 +68,7 @@ Timeline, mixer and header mirror correctly; nothing overlaps at 200% zoom.
 
 - The stories above are demonstrated in the running app, with a screenshot or a test for each.
 - The milestone is marked done in `specs/ROADMAP.md` with the version it shipped in.
+
+## Status (0.11.x)
+
+**Shipped:** one amber focus ring on every control, a *Skip to the studio* link, the shortcut sheet (`?`) including Q (quantize), Ctrl+C/Ctrl+V (copy/paste), a named timeline region, the playhead exposed as a slider (`aria-valuenow`), RTL-aware chrome with the timeline pinned left-to-right, and reduced-motion. **Open:** an `aria-live` playhead announcement (a moving readout would announce many times a second; the slider exposes the value instead), a full ARIA pass over the mixer, 200% zoom verification, and an Arabic/Hebrew rehearsal (FR-005).

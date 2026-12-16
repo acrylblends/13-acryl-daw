@@ -68,3 +68,7 @@ Search by waveform similarity, tags, engine, favourites, and a folder tree that 
 
 - The stories above are demonstrated in the running app, with a screenshot or a test for each.
 - The milestone is marked done in `specs/ROADMAP.md` with the version it shipped in.
+
+## Status (0.11.x)
+
+**Done in 0.9.** Drawer in the editor (click to place, drag onto a lane), used-by projects with a guarded delete, folders (one level beside collections), collections, tags, favourites, trash, search and filters, uploads, stems, covers, MIDI/notes indicators. Not built: dedupe by content (identical files are kept as separate tracks).

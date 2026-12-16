@@ -85,3 +85,9 @@ The project stores **seconds** (`timelineStart`, `trimStart`, note `startSec`) a
 That is a migration, not a slice: old projects would need `beats = seconds * bpm / 240` per clip/note/section, and round-tripping would be lossy for audio that was placed by ear. Until a person needs a mid-song tempo change, the single tempo stays; quantize, automation and ripple are already in place on top of it.
 
 Comping (FR-001) is blocked on recording: there is no take recorder in the studio yet; a take is a library track, and the comping UI would have to invent takes first.
+
+## Open
+
+- **Comping** (FR-001): blocked on recording — the studio has no take recorder for a lane, so there are no takes to cut between.
+- **Tempo map** (FR-003): deferred; see the design note above.
+- **Quantize** (FR-002): it rewrites the selected clip's note starts/lengths (undoable) instead of a non-destructive clip offset; the notes are copied, the source audio is never touched.

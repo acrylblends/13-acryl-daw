@@ -68,3 +68,7 @@ DAWproject, MIDI and stems in one action, with a README that names the tempo and
 
 - The stories above are demonstrated in the running app, with a screenshot or a test for each.
 - The milestone is marked done in `specs/ROADMAP.md` with the version it shipped in.
+
+## Status (0.11.x)
+
+**Shipped:** loudness targets (−14 LUFS streaming / −9 club) with a soft ceiling, *Sections (one WAV each, ZIP)* batch export, *MIDI (notes)* export, stems and DAWproject via the existing exporters, WAV/MP3 encoding in slices, and reusing the last render for a repeat export. **Open:** offline render in a worker with progress and cancel (FR-001/002), metadata in exported files (title, artist, BPM, key, model — FR-005), MusicXML from an editor project (FR-003).

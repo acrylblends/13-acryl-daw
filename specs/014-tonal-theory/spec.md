@@ -49,3 +49,7 @@ A chord clip shows its symbol (Am7, Fmaj7) in the clip header and the inspector,
 ## Success criteria
 
 - Imported MIDI shows a key and a chord chart; the sketch tests pass through Tonal; the docs describe the theory panel with a screenshot.
+
+## Status (0.11.x)
+
+**Done in 0.9–0.10.** The harmony engine from ACRYL Composer (scales, chords, keys, Roman numerals, circle of fifths, intervals) at `plugins/harmony`, served at `/api/harmony`, `ctx.harmony`, the editor's **Theory** drawer (key + chord + Roman numeral per bar), `daw_harmony`, and scale-aware `daw_sketch` with chord symbols per bar.

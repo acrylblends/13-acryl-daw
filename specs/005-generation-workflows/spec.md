@@ -68,3 +68,7 @@ Train a LoRA on selected tracks, and see its progress as part of the create flow
 
 - The stories above are demonstrated in the running app, with a screenshot or a test for each.
 - The milestone is marked done in `specs/ROADMAP.md` with the version it shipped in.
+
+## Status (0.11.x)
+
+**Largely shipped before the Blend conversion** — takes of a job with compare/promote (`TakeMenu`, `TakeRow`, `TakeCompare`), prompt styles, and LoRA training (`LoraTrainingPage`, `stores/loraTraining`). **Open:** a searchable prompt history (FR-003), reference selection from a timeline lane/selection (FR-004), showing a job's stored request fields.

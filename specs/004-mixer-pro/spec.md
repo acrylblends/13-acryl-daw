@@ -68,3 +68,7 @@ A reverb and a delay bus that channels send to, with a return channel.
 
 - The stories above are demonstrated in the running app, with a screenshot or a test for each.
 - The milestone is marked done in `specs/ROADMAP.md` with the version it shipped in.
+
+## Status (0.11.x)
+
+**Done in 0.5–0.8.** Per-lane and master meters (analyser), channel presets (Warm pad, Tight drums, Bright vocal + browser-saved chains), shared reverb and delay buses with per-channel sends in playback and in the stems export, and the section-level volume/mute overrides. Not built: a true-peak meter and gain-staging aids.
