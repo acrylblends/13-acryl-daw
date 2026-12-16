@@ -17,9 +17,8 @@ The honest list as of **0.12.6**. Every shipped feature has its version in `CHAN
 - **Reference from a timeline lane/selection (005, FR-004)** — a reference can be a library track or a file; not yet a lane or a selection.
 - **MIDI import mapping and tempo map (007, FR-002)** — a dropped `.mid` becomes one clip with its notes on one lane; tracks are not split one per lane and tempo changes are ignored.
 - **MusicXML/MIDI scope (007 FR-003 / 009)** — exports cover whole project, loop region, section, lane; not an arbitrary time selection.
-- **Tour follow-on (011, FR-006)** — "Show me" plays the tour; it does not yet offer the same actions on the person's own project.
 - **Seven-control count test (011, FR-007)** — the budget is a design rule in `DESIGN.md`, not a test.
-- **Zoom and locale rehearsals (012, FR-005)** — 200 % zoom and an Arabic/Hebrew session are not in the test set; the playhead is a slider by design (an `aria-live` moving readout would announce many times a second).
+- **Locale rehearsal (012, FR-005)** — an Arabic/Hebrew session is not in the test set; the playhead is a slider by design (an `aria-live` moving readout would announce many times a second). 1280×720 and 720×450 were audited for horizontal overflow (0.12.7).
 - **Job request fields (005, FR-001)** — the jobs list shows status and results; the stored request fields are not shown in the UI.
 
 ## Known limits that are not on a roadmap

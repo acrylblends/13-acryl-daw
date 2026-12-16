@@ -75,4 +75,4 @@ Projects, library and samples empty states name the action and offer it.
 
 ## Status (0.11.x)
 
-**Shipped:** three built-in templates, *Save template* / *Your templates*, a first-run card (three steps, skippable, remembered), empty states with actions and a docs link, a 25-second tour in the docs and the home page. **Open:** the tour's "then offer to do the same thing on the person's own project" step (FR-006) and the seven-control count test (FR-007).
+**Shipped:** three built-in templates, *Save template* / *Your templates*, a first-run card (three steps, skippable, remembered), empty states with actions and a docs link, a 25-second tour in the docs and the home page. **Shipped since:** Show me plays the tour in place and offers to open the Lo-fi template and try it (FR-006, 0.12.7). **Open:** the seven-control count test (FR-007).
