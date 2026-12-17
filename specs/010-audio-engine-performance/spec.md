@@ -80,7 +80,8 @@ A diagnostics panel: voices, buffers, memory, render time, the audio device.
 
 A Web Audio node belongs to exactly one `BaseAudioContext`; an `OfflineAudioContext` cannot share the live graph's nodes. What the render does share is the **graph builder** (`buildTimelineGraph` + `applyChannelSettings`) and the **decoded buffers** (passed by reference, never copied). "Reuse" at the application level is the last render kept by signature (0.11.5): settings/notes/sections/tempo changes change the signature; loudness and format are applied after the render and so do not.
 
+**Shipped since:** FR-005 as a CI budget — a node test schedules a 60 s, 30-lane, 3000-note project (×10) and encodes its 60 s stereo WAV, asserted under 20 s (measured 69 ms, 0.13.8); `audio/scheduleClips.ts` is the scheduler, import-free. The Web Audio render runs on the audio thread and is not measurable in node.
+
 ## Open
 
 - FR-001 streaming for long files (a larger change: media element + ring buffer instead of full `decodeAudioData`).
-- FR-005 a render budget in CI (a browser render cannot run in the node test runner; a local Playwright bench would be the place).

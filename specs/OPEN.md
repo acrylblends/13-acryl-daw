@@ -12,7 +12,6 @@ The honest list as of **0.12.6**. Every shipped feature has its version in `CHAN
 ## App-side work not yet done
 
 - **Long-audio streaming (010, FR-001)** — clips are fully decoded with `decodeAudioData`; a media-element ring buffer is the next engine change.
-- **Render budget in CI (010, FR-005)** — a browser render cannot run in the node test runner; a local Playwright bench would be the place.
 - **Reference from a timeline selection (005, FR-004)** — a single clip's audio can be sent as a reference (0.13.5); a time selection is not offered.
 - **Tempo map editing (007/003, FR-002/003)** — a `.mid`'s tempo changes are honoured when its notes are placed, and an empty project takes the file's starting tempo (0.13.3); the timeline itself still has a single tempo (design note in 003).
 
