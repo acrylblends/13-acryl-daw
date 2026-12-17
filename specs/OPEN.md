@@ -14,7 +14,7 @@ The honest list as of **0.12.6**. Every shipped feature has its version in `CHAN
 - **Long-audio streaming (010, FR-001)** — clips are fully decoded with `decodeAudioData`; a media-element ring buffer is the next engine change.
 - **Render budget in CI (010, FR-005)** — a browser render cannot run in the node test runner; a local Playwright bench would be the place.
 - **Reference from a timeline lane/selection (005, FR-004)** — a reference can be a library track or a file; not yet a lane or a selection.
-- **MIDI tempo map (007, FR-002)** — a multi-track `.mid` now becomes a lane per track (0.12.8); tempo changes inside the file are still ignored (single tempo, see 003).
+- **Tempo map editing (007/003, FR-002/003)** — a `.mid`'s tempo changes are honoured when its notes are placed, and an empty project takes the file's starting tempo (0.13.3); the timeline itself still has a single tempo (design note in 003).
 - **Seven-control count test (011, FR-007)** — the budget is a design rule in `DESIGN.md`, not a test.
 - **Locale rehearsal (012, FR-005)** — an Arabic/Hebrew session is not in the test set; the playhead is a slider by design (an `aria-live` moving readout would announce many times a second). 1280×720 and 720×450 were audited for horizontal overflow (0.12.7).
 - **Job request fields (005, FR-001)** — the jobs list shows status and results; the stored request fields are not shown in the UI.
