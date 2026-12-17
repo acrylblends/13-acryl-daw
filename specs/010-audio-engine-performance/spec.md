@@ -82,9 +82,13 @@ A Web Audio node belongs to exactly one `BaseAudioContext`; an `OfflineAudioCont
 
 **Shipped since:** FR-005 as a CI budget — a node test schedules a 60 s, 30-lane, 3000-note project (×10) and encodes its 60 s stereo WAV, asserted under 20 s (measured 69 ms, 0.13.8); `audio/scheduleClips.ts` is the scheduler, import-free. The Web Audio render runs on the audio thread and is not measurable in node.
 
-## Design note on FR-001 (streaming long audio) — deferred
+## Design note on FR-001 (streaming long audio) — partly shipped
 
-Every clip's audio is fetched and decoded whole with `decodeAudioData` into the editor's buffer map (float32; a 10-minute stereo 48 kHz file is about 230 MB). What shipped instead (0.13.9): Diagnostics reports the decoded total (MB · seconds · buffers) and the JS heap, and warns past 512 MB.
+**Shipped (0.14.2):** a long WAV (≥ 60 s) is decoded only for the range its clips use — the RIFF header is read with a range request, 2 s margins added, the sample bytes fetched with a second range request, a fresh 44-byte header put in front and decoded; the buffer is stored under `<url>#<fromSec>` and clip resolution/trimming/drawing/export subtract the offset (`clipBuffer`, `scheduleClips`, `TimelineClip`, `TimelineLane`, `aiParts`; a warp request fetches the full source). Measured: a 180 s file with a 10 s clip decoded 5.1 MB · 14 s instead of 71 MB · 194 s; export and playback verified. Fallbacks: not WAV, no range support, warped, short or mostly-used files decode whole. Diagnostics (0.13.9) reports decoded memory and warns past 512 MB.
+
+**Still planned:** windowed playback for other formats / whole-file sources (ring of ~10 s windows fetched as the playhead advances) and the streaming of MP3 by frame-aligned ranges.
+
+Below is the original design note for the rest; every clip's audio is still fetched and decoded whole when these steps do not apply (float32; a 10-minute stereo 48 kHz file is about 230 MB).
 
 The streaming design, when it is built:
 

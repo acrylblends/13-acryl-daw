@@ -11,7 +11,7 @@ The honest list as of **0.12.6**. Every shipped feature has its version in `CHAN
 
 ## App-side work not yet done
 
-- **Long-audio streaming (010, FR-001)** — clips are still fully decoded with `decodeAudioData`; Diagnostics reports the decoded memory and warns past 512 MB (0.13.9); the windowed-range design is in `specs/010`.
+- **Windowed streaming (010, FR-001)** — a long WAV now decodes only the range its clips use (0.14.2; 5.1 MB instead of 71 MB in the test); MP3/other formats still decode whole and playback is not windowed while the playhead advances — design in `specs/010`; Diagnostics reports decoded memory and warns past 512 MB (0.13.9).
 - **Tempo map editing (007/003, FR-002/003)** — a `.mid`'s tempo changes are honoured when its notes are placed, and an empty project takes the file's starting tempo (0.13.3); the timeline itself still has a single tempo (design note in 003).
 
 ## Known limits that are not on a roadmap
