@@ -15,7 +15,6 @@ The honest list as of **0.12.6**. Every shipped feature has its version in `CHAN
 - **Render budget in CI (010, FR-005)** — a browser render cannot run in the node test runner; a local Playwright bench would be the place.
 - **Reference from a timeline selection (005, FR-004)** — a single clip's audio can be sent as a reference (0.13.5); a time selection is not offered.
 - **Tempo map editing (007/003, FR-002/003)** — a `.mid`'s tempo changes are honoured when its notes are placed, and an empty project takes the file's starting tempo (0.13.3); the timeline itself still has a single tempo (design note in 003).
-- **Seven-control count test (011, FR-007)** — the budget is a design rule in `DESIGN.md`, not a test.
 - **Locale rehearsal (012, FR-005)** — an Arabic/Hebrew session is not in the test set; the playhead is a slider by design (an `aria-live` moving readout would announce many times a second). 1280×720 and 720×450 were audited for horizontal overflow (0.12.7).
 
 ## Known limits that are not on a roadmap
