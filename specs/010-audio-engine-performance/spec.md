@@ -82,6 +82,18 @@ A Web Audio node belongs to exactly one `BaseAudioContext`; an `OfflineAudioCont
 
 **Shipped since:** FR-005 as a CI budget — a node test schedules a 60 s, 30-lane, 3000-note project (×10) and encodes its 60 s stereo WAV, asserted under 20 s (measured 69 ms, 0.13.8); `audio/scheduleClips.ts` is the scheduler, import-free. The Web Audio render runs on the audio thread and is not measurable in node.
 
+## Design note on FR-001 (streaming long audio) — deferred
+
+Every clip's audio is fetched and decoded whole with `decodeAudioData` into the editor's buffer map (float32; a 10-minute stereo 48 kHz file is about 230 MB). What shipped instead (0.13.9): Diagnostics reports the decoded total (MB · seconds · buffers) and the JS heap, and warns past 512 MB.
+
+The streaming design, when it is built:
+
+1. **Decode only the range a clip uses** — `trimStart..trimEnd` plus a crossfade margin, not the whole file. For WAV the engine's `FileResponse` already supports range requests: fetch the header, read the `data` offset, fetch the byte range and patch a 44-byte header onto it before `decodeAudioData`. For MP3 the range must start on a frame boundary (`0xFFE` sync) and be decoded as a standalone stream; if that proves unreliable the fallback is a media element.
+2. **Windows while playing** — a ring of ~10 s windows around the playhead, the next one fetched and decoded ahead of time and scheduled as an `AudioBufferSourceNode` when the current one ends; seeks and loops drop the ring and start from the playhead's window.
+3. **Export stays whole** — `OfflineAudioContext` needs whole buffers; the render already runs off the audio thread, and the decode for an export can be chunked and concatenated at the seam (sample-accurate because the PCM is exact).
+
+It is not attempted yet because it touches the scheduling loop in `useTimelineEngine` and the warp cache; the guard and diagnostics are the safe first step.
+
 ## Open
 
-- FR-001 streaming for long files (a larger change: media element + ring buffer instead of full `decodeAudioData`).
+- FR-001 streaming for long files (see the design note above).
