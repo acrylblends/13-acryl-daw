@@ -12,7 +12,6 @@ The honest list as of **0.14.9**. Every shipped feature has its version in `CHAN
 ## App-side work not yet done
 
 - **Window-by-window playback (010, FR-001)** — a long recording now decodes only the range its clips use, for WAV (0.14.2) and any other format via the engine's ffmpeg excerpt (0.15.0; 5.1 MB instead of the whole 180 s file in the tests); a clip that itself uses many minutes still decodes that range whole (excerpts cap at 10 minutes) and playback is not windowed while the playhead advances — design in `specs/010`; Diagnostics reports decoded memory and warns past 512 MB (0.13.9).
-- **Slash commands in the composer (008, FR-004)** — the composer is the frame's client; the app declares its 23 tools but no slash commands.
 
 ## Known limits that are not on a roadmap
 
