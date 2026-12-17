@@ -78,4 +78,4 @@ The agent renders a section, reads its loudness and spectrum, and reports what c
 
 ## Status (0.11.x)
 
-**Shipped:** `daw_analyse` (loudness, clipping, per-second shape, bands), `daw_play` / `daw_stop` through the door, the section tools, `daw_harmony`, `daw_mix` and `daw_section_mix`, `daw_sketch` in any scale, tempo and open-editor tools (22 in total). **Shipped since:** `daw_loop` (a section, a span of seconds, the whole project, or off — 0.14.0). **Open:** Open/Play/Undo **result cards** (the chat renderer is the frame's), undo grouping per message, slash commands in the composer.
+**Shipped:** `daw_analyse` (loudness, clipping, per-second shape, bands), `daw_play` / `daw_stop` through the door, the section tools, `daw_harmony`, `daw_mix` and `daw_section_mix`, `daw_sketch` in any scale, tempo and open-editor tools (22 in total). **Shipped since:** `daw_loop` (a section, a span of seconds, the whole project, or off — 0.14.0); the editor notices a project saved elsewhere and offers **Reload it / Keep my changes** (0.14.6). **Open:** Open/Play/Undo **result cards** (the chat renderer is the frame's), undo grouping per message, slash commands in the composer.
