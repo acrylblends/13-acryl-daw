@@ -76,3 +76,5 @@ Projects, library and samples empty states name the action and offer it.
 ## Status (0.11.x)
 
 **Shipped:** three built-in templates, *Save template* / *Your templates*, a first-run card (three steps, skippable, remembered), empty states with actions and a docs link, a 25-second tour in the docs and the home page. **Shipped since:** Show me plays the tour in place and offers to open the Lo-fi template and try it (FR-006, 0.12.7). **Shipped since:** Write/Mix modes; Write holds seven controls at rest, the rest behind More or in Mix; the budget is `WRITE_PRIMARY_CONTROLS` in `utils/editorModes.ts` and a node test checks it (0.13.6).
+
+**Done** (0.13.6): first-run card, built-in and user templates, empty states, tour with a template handoff, and the seven-control Write mode.
