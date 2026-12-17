@@ -13,7 +13,6 @@ The honest list as of **0.12.6**. Every shipped feature has its version in `CHAN
 
 - **Long-audio streaming (010, FR-001)** — clips are fully decoded with `decodeAudioData`; a media-element ring buffer is the next engine change.
 - **Render budget in CI (010, FR-005)** — a browser render cannot run in the node test runner; a local Playwright bench would be the place.
-- **Encode off the main thread (009)** — WAV/MP3 encoding yields between slices but still runs on the main thread.
 - **Reference from a timeline lane/selection (005, FR-004)** — a reference can be a library track or a file; not yet a lane or a selection.
 - **MIDI tempo map (007, FR-002)** — a multi-track `.mid` now becomes a lane per track (0.12.8); tempo changes inside the file are still ignored (single tempo, see 003).
 - **Seven-control count test (011, FR-007)** — the budget is a design rule in `DESIGN.md`, not a test.
