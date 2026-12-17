@@ -1,6 +1,6 @@
 # What is open
 
-The honest list as of **0.12.6**. Every shipped feature has its version in `CHANGELOG.md` and its status in its milestone spec; this file is the one place to read what is left and why.
+The honest list as of **0.14.9**. Every shipped feature has its version in `CHANGELOG.md` and its status in its milestone spec; this file is the one place to read what is left and why.
 
 ## Blocked or deliberately deferred
 
@@ -12,7 +12,7 @@ The honest list as of **0.12.6**. Every shipped feature has its version in `CHAN
 ## App-side work not yet done
 
 - **Windowed streaming (010, FR-001)** — a long WAV now decodes only the range its clips use (0.14.2; 5.1 MB instead of 71 MB in the test); MP3/other formats still decode whole and playback is not windowed while the playhead advances — design in `specs/010`; Diagnostics reports decoded memory and warns past 512 MB (0.13.9).
-- **Tempo map editing (007/003, FR-002/003)** — a `.mid`'s tempo changes are honoured when its notes are placed, and an empty project takes the file's starting tempo (0.13.3); the timeline itself still has a single tempo (design note in 003).
+- **Slash commands in the composer (008, FR-004)** — the composer is the frame's client; the app declares its 23 tools but no slash commands.
 
 ## Known limits that are not on a roadmap
 
