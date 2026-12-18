@@ -74,3 +74,5 @@ Duplicating or moving a section moves the clips it owns and keeps the song playa
 **Done.** The sections bar (click to loop the part, double-click to rename, `+` adds four bars, `⧉` duplicates with its clips and overrides, `M` mutes every lane for the section, `×` removes), per-section **volume** overrides written at every boundary in playback and in the export, and the agent's section tools (`daw_sections`, `daw_add_section`, `daw_set_section`, `daw_move_section`, `daw_duplicate_section`, `daw_section_mix`).
 
 Design note: sections name a span; clips stay global, so moving a section moves the clips that start inside it.
+
+**Shipped since (0.15.5):** paste a lead-sheet chart — the harmony engine's `/chart` parser (from ACRYL Composer) plus `utils/chartTimeline.ts` turns it into timeline sections in seconds and one 'Chart chords' MIDI lane in a single undo step; a `%` or empty bar repeats the bar before; at most 512 bars.
