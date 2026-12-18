@@ -53,3 +53,5 @@ A chord clip shows its symbol (Am7, Fmaj7) in the clip header and the inspector,
 ## Status (0.11.x)
 
 **Done in 0.9–0.10.** The harmony engine from ACRYL Composer (scales, chords, keys, Roman numerals, circle of fifths, intervals) at `plugins/harmony`, served at `/api/harmony`, `ctx.harmony`, the editor's **Theory** drawer (key + chord + Roman numeral per bar), `daw_harmony`, and scale-aware `daw_sketch` with chord symbols per bar.
+
+**Shipped since (0.15.7):** the Theory drawer's panels from ACRYL Composer — circle of fifths (key, scale, triads, sevenths, modes), Identify (notes or a chord symbol → chord, keys, scales) — over the existing `/api/harmony` endpoints.
