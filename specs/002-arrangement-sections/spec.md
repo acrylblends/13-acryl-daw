@@ -76,3 +76,5 @@ Duplicating or moving a section moves the clips it owns and keeps the song playa
 Design note: sections name a span; clips stay global, so moving a section moves the clips that start inside it.
 
 **Shipped since (0.15.5):** paste a lead-sheet chart — the harmony engine's `/chart` parser (from ACRYL Composer) plus `utils/chartTimeline.ts` turns it into timeline sections in seconds and one 'Chart chords' MIDI lane in a single undo step; a `%` or empty bar repeats the bar before; at most 512 bars.
+
+**Shipped since (0.15.8):** backing styles from ACRYL Composer — `utils/backingStyles.ts` (block/pop/ballad/drive with fills every fourth bar), `daw_sketch { style }`, and a Backing menu in the chart dialog that adds comping, bass and a drum lane (channel 10, synthesized kit in playback and export).
