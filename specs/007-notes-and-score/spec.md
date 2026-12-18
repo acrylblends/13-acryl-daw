@@ -78,3 +78,5 @@ A printable staff and a MusicXML file with the lyrics attached.
 **Shipped since (0.15.6):** a MIDI clip's sound can be chosen in the piano roll — triangle/sine/square/sawtooth or the sampled Salamander piano (30 samples, CC BY 3.0); playback and export use the chosen instrument.
 
 **Shipped since (0.16.0):** the piano roll's **Scratch** switch — a melody scratchpad recording A S D F G H J K (C major, one key per degree) on the 1/8 grid at the playhead, quantised, auditioned through the piano.
+
+**Shipped since (0.16.1):** the falling-note roll (`utils/roll.ts`, `RollView`, under More) — the next 4 s of the project's MIDI notes onto the twelve pitch classes toward the playhead.
