@@ -1,6 +1,6 @@
 # What is open
 
-The honest list as of **0.17.1**. Every shipped feature has its version in `CHANGELOG.md` and its status in its milestone spec; this file is the one place to read what is left and why.
+The honest list as of **0.17.2**. Every shipped feature has its version in `CHANGELOG.md` and its status in its milestone spec; this file is the one place to read what is left and why.
 
 ## Blocked or deliberately deferred
 
@@ -10,7 +10,7 @@ The honest list as of **0.17.1**. Every shipped feature has its version in `CHAN
 
 ## App-side work not yet done
 
-- **Window-by-window playback (010, FR-001)** — a long recording now decodes only the range its clips use, for WAV (0.14.2) and any other format via the engine's ffmpeg excerpt (0.15.0; 5.1 MB instead of the whole 180 s file in the tests); a clip that itself uses many minutes still decodes that range whole (excerpts cap at 10 minutes) and playback is not windowed while the playhead advances — design in `specs/010`; Diagnostics reports decoded memory and warns past 512 MB (0.13.9).
+- **Windowed playback — first limits (010, FR-001)** — a used range over 60 s is decoded in 30 s windows while playing (0.17.2), all of them before an export; a window is fetched ~20 s ahead, so a slow fetch can leave a brief seam, and used ranges of 60 s or less still decode whole. Diagnostics reports decoded memory and warns past 512 MB (0.13.9).
 
 ## Known limits that are not on a roadmap
 

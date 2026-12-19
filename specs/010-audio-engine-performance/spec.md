@@ -84,6 +84,8 @@ A Web Audio node belongs to exactly one `BaseAudioContext`; an `OfflineAudioCont
 
 ## Design note on FR-001 (streaming long audio) — partly shipped
 
+**Windowed playback (0.17.2):** a used range over 60 s is decoded in 30 s windows — the first at load, the next fetched ~20 s ahead of the playhead while playing, all of them before an export; `scheduleClips` emits one piece per decoded window and `clipBuffer` picks the window covering the clip's start for the drawing.
+
 **Shipped (0.14.2, 0.15.0):** a long recording (≥ 60 s) is decoded only for the range its clips use — a WAV with two range requests (RIFF header, then the sample bytes plus a 2 s margin, a fresh 44-byte header in front); any other format through the engine's `GET /api/tracks/:id/excerpt?start&end`, which decodes the range with ffmpeg and answers a WAV (204 under 60 s or an unknown duration that is short, 501 without ffmpeg, 422 over 10 minutes — all fall back to the whole decode). The buffer is stored under `<url>#<fromSec>` and clip resolution/trimming/drawing/export subtract the offset (`clipBuffer`, `scheduleClips`, `TimelineClip`, `TimelineLane`, `aiParts`; a warp request fetches the full source). Measured: a 180 s WAV and a 180 s MP3, each with a 10 s clip, decoded 5.1 MB · 14 s instead of 71 MB · 194 s (MP3 whole would be ~69 MB); export and playback verified. Fallbacks: warped, short or mostly-used files decode whole. Diagnostics (0.13.9) reports decoded memory and warns past 512 MB.
 
 **Still planned:** window-by-window playback when a clip itself uses many minutes (a ring of ~10 s windows fetched and decoded as the playhead advances); today the used range decodes whole (at most the 10-minute excerpt, then the whole decode).
