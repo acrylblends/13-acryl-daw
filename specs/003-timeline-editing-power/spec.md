@@ -55,7 +55,7 @@ A lane for volume, pan, filter or send, drawn with the mouse, heard immediately.
 
 - **FR-001**: A take is a clip variant on a lane; comping cuts between them with equal-power crossfades.
 - **FR-002**: Quantize is non-destructive (a clip-level offset, not a rewrite of the source) and undoable.
-- **FR-003**: A tempo map replaces the single BPM: tempo points, constant or ramped, and the grid follows.
+- **FR-003** (first step, 0.17.1): a tempo map at bar boundaries replaces the single BPM for the grid, the ruler, the sections and the MIDI export (constant tempos per bar; ramped points and a beat-anchored migration of the stored seconds remain).
 - **FR-004**: Automation lanes are per-parameter, sample-accurate in the offline render, and visible in the mixer.
 - **FR-005**: Ripple edit (delete time) is available on a section or a selection.
 - **FR-006**: Write mode holds at most seven controls at rest; the rest live in Mix or behind one "More" per area, remembered per person.
@@ -89,5 +89,5 @@ Comping (FR-001) shipped in 0.17.0: the Record panel takes a microphone take (WA
 ## Open
 
 - **Comping** (FR-001): blocked on recording — the studio has no take recorder for a lane, so there are no takes to cut between.
-- **Tempo map** (FR-003): deferred; see the design note above.
+- **Tempo map** (FR-003): the bar-boundary map shipped in 0.17.1 (grid, ruler, sections, MIDI tempo events; `utils/tempoMap.ts`); the beat-anchored migration and ramped points in the design note above remain.
 - **Quantize** (FR-002): it rewrites the selected clip's note starts/lengths (undoable) instead of a non-destructive clip offset; the notes are copied, the source audio is never touched.

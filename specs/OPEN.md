@@ -1,10 +1,10 @@
 # What is open
 
-The honest list as of **0.17.0**. Every shipped feature has its version in `CHANGELOG.md` and its status in its milestone spec; this file is the one place to read what is left and why.
+The honest list as of **0.17.1**. Every shipped feature has its version in `CHANGELOG.md` and its status in its milestone spec; this file is the one place to read what is left and why.
 
 ## Blocked or deliberately deferred
 
-- **Tempo map (003, FR-003)** — the project stores seconds and one BPM; a tempo map needs beat-anchored positions, a load/save migration and per-segment scheduling. Design note in `specs/003-timeline-editing-power/spec.md`.
+- **Beat-anchored tempo map (003, FR-003)** — the tempo map at bar boundaries (0.17.1) moves the grid, the ruler, the sections and the MIDI export, and writes tempo events; clips, notes and sections still store seconds, so a change moves the bars over them rather than stretching the clips. A beat-anchored migration and ramped tempo points remain (design note in `specs/003`).
 - **Installers, signing, auto-update, desktop menus (013, FR-002…005)** — the desktop is the ACRYL frame's `@acryldev/desktop-shell`; these belong to the shell, not this repository. The release workflow and CI are here.
 - **Agent result cards (008)** — the chat renderer is the frame's; the tools already return `{ id, name, open }`.
 
