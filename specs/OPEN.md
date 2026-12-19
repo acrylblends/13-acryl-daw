@@ -1,10 +1,9 @@
 # What is open
 
-The honest list as of **0.16.2**. Every shipped feature has its version in `CHANGELOG.md` and its status in its milestone spec; this file is the one place to read what is left and why.
+The honest list as of **0.17.0**. Every shipped feature has its version in `CHANGELOG.md` and its status in its milestone spec; this file is the one place to read what is left and why.
 
 ## Blocked or deliberately deferred
 
-- **Comping (003, FR-001)** — the studio has no take recorder for a lane, so there are no takes to cut between. Needs a recording feature first.
 - **Tempo map (003, FR-003)** — the project stores seconds and one BPM; a tempo map needs beat-anchored positions, a load/save migration and per-segment scheduling. Design note in `specs/003-timeline-editing-power/spec.md`.
 - **Installers, signing, auto-update, desktop menus (013, FR-002…005)** — the desktop is the ACRYL frame's `@acryldev/desktop-shell`; these belong to the shell, not this repository. The release workflow and CI are here.
 - **Agent result cards (008)** — the chat renderer is the frame's; the tools already return `{ id, name, open }`.

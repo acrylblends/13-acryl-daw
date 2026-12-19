@@ -84,7 +84,7 @@ The project stores **seconds** (`timelineStart`, `trimStart`, note `startSec`) a
 
 That is a migration, not a slice: old projects would need `beats = seconds * bpm / 240` per clip/note/section, and round-tripping would be lossy for audio that was placed by ear. Until a person needs a mid-song tempo change, the single tempo stays; quantize, automation and ripple are already in place on top of it.
 
-Comping (FR-001) is blocked on recording: there is no take recorder in the studio yet; a take is a library track, and the comping UI would have to invent takes first.
+Comping (FR-001) shipped in 0.17.0: the Record panel takes a microphone take (WAV, saved to the library, placed on a lane where the playhead was) and Comp keeps the selected take inside the loop region, cutting every other clip on the lane out of that range.
 
 ## Open
 
