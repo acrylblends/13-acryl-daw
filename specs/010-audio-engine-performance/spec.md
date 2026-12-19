@@ -103,3 +103,5 @@ It is not attempted yet because it touches the scheduling loop in `useTimelineEn
 ## Open
 
 - FR-001 streaming for long files (see the design note above).
+
+**Done (0.17.2):** all five requirements — diagnostics, warp cache, worker encode, render reuse, windowed playback (used ranges over 60 s in 30 s windows; export loads all).
