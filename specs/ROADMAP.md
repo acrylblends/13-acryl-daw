@@ -6,7 +6,7 @@ One row per milestone. A milestone is a folder in `specs/`; `001` is the standin
 |---|---|---|---|---|
 | 001 | [Refactor, improvements and tech debt](./001-daw-refactor-improvements-and-tech-debt/spec.md) | **active** | continuous | The ledger: the agent-era cleanup, engine seams, and this round's UX review. |
 | 002 | [Arrangement sections](./002-arrangement-sections/spec.md) | **done** | 0.7: bar, loop, rename, move, duplicate, per-section volume and mute | Intro/verse/chorus blocks, so a song is more than a row of clips. |
-| 003 | [Timeline editing power](./003-timeline-editing-power/spec.md) | **active** | 0.10–0.17 ✓ quantize, copy/paste, ripple, volume automation, takes + comping, tempo map at bars; open: beat-anchored migration | Comping, quantize, tempo map, automation lanes, ripple edits. |
+| 003 | [Timeline editing power](./003-timeline-editing-power/spec.md) | **active** | 0.10–0.17 ✓ quantize, copy/paste, ripple, volume automation, takes + comping, tempo map at bars with re-timing; open: ramped tempo points | Comping, quantize, tempo map, automation lanes, ripple edits. |
 | 004 | [Mixer pro](./004-mixer-pro/spec.md) | **done** | 0.5–0.8: meters, presets, shared reverb/delay sends | Presets, meters, sends, gain staging — a mixer that can be trusted. |
 | 005 | [Generation workflows](./005-generation-workflows/spec.md) | **done** | takes, styles, LoRA, prompt history (0.12.5), reference from a timeline clip (0.13.5) | Candidates, takes, prompt history, styles, LoRA without the wall of knobs. |
 | 006 | [Library and assets](./006-library-and-assets/spec.md) | **done** | 0.9: drawer, drag onto a lane, used-by, guarded delete, folders | Samples, folders, dedupe, drag to timeline, regenerate. |
