@@ -4,13 +4,12 @@ The honest list as of **0.17.5**. Every shipped feature has its version in `CHAN
 
 ## Blocked or deliberately deferred
 
-- **Ramped tempo points (003, FR-003)** — the tempo map at bar boundaries (0.17.1) moves the grid, the ruler, the sections and the MIDI export, and with **Keep the arrangement on its bars** (0.17.5) re-times clips, MIDI notes (start and length), sections and the loop onto the new bars; audio clips keep their length and a warped clip stretches by the project BPM. Ramped tempo changes inside a bar remain a design note in `specs/003`.
 - **Installers, signing, auto-update, desktop menus (013, FR-002…005)** — the desktop is the ACRYL frame's `@acryldev/desktop-shell`; these belong to the shell, not this repository. The release workflow and CI are here.
 - **Agent result cards (008)** — the chat renderer is the frame's; the tools already return `{ id, name, open }`.
 
 ## App-side work not yet done
 
-Nothing on the app side of the list above. (Beat-anchored tempo-map migration is the one app-side piece still open, above.)
+Nothing: every app-side item of the backlog is shipped (the tempo map with ramps and the bar-anchored re-timing closed 003 in 0.17.6).
 
 ## Known limits that are not on a roadmap
 
