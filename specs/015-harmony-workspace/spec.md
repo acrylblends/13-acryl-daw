@@ -7,7 +7,7 @@ ACRYL Composer brought a harmony workstation; ACRYLDAW took the harmony engine, 
 ## Requirements
 
 - **FR-001 (pack, 0.18.0)**: our own generated chord & progression pack: every one of the 22 chord qualities on each of the 12 roots; for each of the seven modes of the major family (Ionian … Locrian) every 3- and 4-chord progression built from the mode's seven triads (7³ from the tonic, 7⁴ in all), each with Roman numerals and chord names; searchable, playable with the studio's piano, in a curated order (cadences first).
-- **FR-002 (progression editor, open)**: move, duplicate and remove chords; borrowed chords iv, bVI, bVII, bIII, bII; "add a bass"; tempo 50–150 %; a looped backing-track player with a metronome; export MIDI (many tracks).
+- **FR-002 (progression editor, 0.18.1)**: move, duplicate and remove chords; borrowed chords iv, bVI, bVII, bIII, bII; "add a bass"; tempo 50–150 %; a looped backing-track player with a metronome; export MIDI (many tracks).
 - **FR-003 (moods, open)**: Happy / Sad / Dark / Epic / Dreamy buttons that set mode, tempo and progression; a Surprise me (random key/mood).
 - **FR-004 (identify paste, open)**: paste a progression (chords separated by spaces, commas or pipes) and see the keys it fits.
 - **FR-005 (MIDI numbers, open)**: drop a `.mid`/`.midi` file and see its pitch-class numbers, the scales and keys that contain them.
@@ -17,4 +17,5 @@ ACRYL Composer brought a harmony workstation; ACRYLDAW took the harmony engine, 
 ## Status
 
 - 0.18.0: FR-001 and the page shell (FR-007) shipped — `utils/harmonyPack.ts`, `views/harmony/HarmonyPage.vue`, `/harmony` route and nav section, docs and screenshot.
-- Open: FR-002 … FR-006.
+- 0.18.1: FR-002 shipped — move/duplicate/remove, borrowed chords, add a bass, drums (four backing styles), tempo 50–150 %, looped player with metronome, MIDI export with channel-10 drums (also `projectToMidi` now honours a note's channel), Open in the editor (`utils/harmonyScore.ts`, `createProject`).
+- Open: FR-003 … FR-006.
