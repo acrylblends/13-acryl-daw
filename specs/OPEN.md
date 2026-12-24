@@ -1,6 +1,6 @@
 # What is open
 
-The honest list as of **0.17.7**. Every shipped feature has its version in `CHANGELOG.md` and its status in its milestone spec; this file is the one place to read what is left and why.
+The honest list as of **0.18.0**. Every shipped feature has its version in `CHANGELOG.md` and its status in its milestone spec; this file is the one place to read what is left and why.
 
 ## Blocked or deliberately deferred
 
@@ -9,7 +9,7 @@ The honest list as of **0.17.7**. Every shipped feature has its version in `CHAN
 
 ## App-side work not yet done
 
-Nothing: every app-side item of the backlog is shipped (the tempo map with ramps and the bar-anchored re-timing closed 003 in 0.17.6).
+- **Harmony workspace (015, in progress, 0.18.x)** — 0.18.0 ships the Harmony page with our own generated chord & progression pack; the progression editor, moods, Identify paste, MIDI numbers and the agent tools follow (see `specs/015-harmony-workspace/spec.md`).
 
 ## Known limits that are not on a roadmap
 
