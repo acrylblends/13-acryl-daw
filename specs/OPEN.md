@@ -1,6 +1,6 @@
 # What is open
 
-The honest list as of **0.18.4**. Every shipped feature has its version in `CHANGELOG.md` and its status in its milestone spec; this file is the one place to read what is left and why.
+The honest list as of **0.19.0**. Every shipped feature has its version in `CHANGELOG.md` and its status in its milestone spec; this file is the one place to read what is left and why.
 
 ## Blocked or deliberately deferred
 
@@ -9,7 +9,7 @@ The honest list as of **0.18.4**. Every shipped feature has its version in `CHAN
 
 ## App-side work not yet done
 
-Nothing: the Harmony workspace (015) is complete — pack, progression editor, moods, identify, MIDI numbers and the seven harmony tools (0.18.0–0.18.3).
+Nothing on the app side beyond the new 015 tail: 0.19.0 adds the pack's voicings (inversions); the common progressions + next-chord ideas and the MIDI numbers playback follow (see `specs/015-harmony-workspace/spec.md`).
 
 ## Known limits that are not on a roadmap
 
