@@ -1,6 +1,6 @@
 # What is open
 
-The honest list as of **0.18.2**. Every shipped feature has its version in `CHANGELOG.md` and its status in its milestone spec; this file is the one place to read what is left and why.
+The honest list as of **0.18.3**. Every shipped feature has its version in `CHANGELOG.md` and its status in its milestone spec; this file is the one place to read what is left and why.
 
 ## Blocked or deliberately deferred
 
@@ -9,7 +9,7 @@ The honest list as of **0.18.2**. Every shipped feature has its version in `CHAN
 
 ## App-side work not yet done
 
-- **Harmony workspace (015, in progress, 0.18.x)** — 0.18.0–0.18.1 ship the Harmony page with our own generated chord & progression pack and the progression editor (move/duplicate/remove, borrowed chords, bass, drums, tempo, loop + metronome, MIDI export, open in editor); 0.18.2 adds the moods + Surprise me, Identify paste and MIDI numbers; the agent tools follow (see `specs/015-harmony-workspace/spec.md`).
+Nothing: the Harmony workspace (015) is complete — pack, progression editor, moods, identify, MIDI numbers and the seven harmony tools (0.18.0–0.18.3).
 
 ## Known limits that are not on a roadmap
 

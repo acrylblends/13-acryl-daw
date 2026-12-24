@@ -11,7 +11,7 @@ ACRYL Composer brought a harmony workstation; ACRYLDAW took the harmony engine, 
 - **FR-003 (moods, open)**: Happy / Sad / Dark / Epic / Dreamy buttons that set mode, tempo and progression; a Surprise me (random key/mood).
 - **FR-004 (identify paste, open)**: paste a progression (chords separated by spaces, commas or pipes) and see the keys it fits.
 - **FR-005 (MIDI numbers, open)**: drop a `.mid`/`.midi` file and see its pitch-class numbers, the scales and keys that contain them.
-- **FR-006 (agent tools, open)**: `daw_identify`, `daw_scales_for`, `daw_chord`, `daw_keys`, `daw_mood`, `daw_progression`, `daw_pack` — original wrappers around the same engine.
+- **FR-006 (agent tools, 0.18.3)**: `daw_identify`, `daw_scales_for`, `daw_chord`, `daw_keys`, `daw_mood`, `daw_progression`, `daw_pack` — original wrappers around the same engine.
 - **FR-007 (Harmony page, 0.18.0 →)**: a `Harmony` section in the DAW's navigation with the pack, and later the progression editor, moods, identify and MIDI numbers.
 
 ## Status
@@ -19,4 +19,5 @@ ACRYL Composer brought a harmony workstation; ACRYLDAW took the harmony engine, 
 - 0.18.0: FR-001 and the page shell (FR-007) shipped — `utils/harmonyPack.ts`, `views/harmony/HarmonyPage.vue`, `/harmony` route and nav section, docs and screenshot.
 - 0.18.1: FR-002 shipped — move/duplicate/remove, borrowed chords, add a bass, drums (four backing styles), tempo 50–150 %, looped player with metronome, MIDI export with channel-10 drums (also `projectToMidi` now honours a note's channel), Open in the editor (`utils/harmonyScore.ts`, `createProject`).
 - 0.18.2: FR-003, FR-004 and FR-005 shipped — moods (Happy/Sad/Dark/Epic/Dreamy with mode, tempo and progression) and Surprise me (`utils/harmonyMoods.ts`); Identify a pasted progression → keys with Roman numerals, Use puts the chords in the tray (`utils/harmonyIdentify.ts`); a dropped MIDI file → pitch-class numbers with counts, keys and scales (`utils/midiNumbers.ts`).
-- Open: FR-006 (agent tools).
+- 0.18.3: FR-006 shipped — the seven harmony tools (`plugins/daw-tools/harmonyTools.ts` + `index.ts`, 31 tools in all): `daw_chord`, `daw_identify`, `daw_scales_for`, `daw_keys`, `daw_mood`, `daw_pack` (pure, engine-free) and `daw_progression` (writes Chords/Bass/Drums lanes into a project, optional tempo).
+- All seven requirements are shipped; the final verification pass follows in 0.18.4.
