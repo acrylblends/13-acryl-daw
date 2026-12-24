@@ -18,4 +18,5 @@ ACRYL Composer brought a harmony workstation; ACRYLDAW took the harmony engine, 
 
 - 0.18.0: FR-001 and the page shell (FR-007) shipped — `utils/harmonyPack.ts`, `views/harmony/HarmonyPage.vue`, `/harmony` route and nav section, docs and screenshot.
 - 0.18.1: FR-002 shipped — move/duplicate/remove, borrowed chords, add a bass, drums (four backing styles), tempo 50–150 %, looped player with metronome, MIDI export with channel-10 drums (also `projectToMidi` now honours a note's channel), Open in the editor (`utils/harmonyScore.ts`, `createProject`).
-- Open: FR-003 … FR-006.
+- 0.18.2: FR-003, FR-004 and FR-005 shipped — moods (Happy/Sad/Dark/Epic/Dreamy with mode, tempo and progression) and Surprise me (`utils/harmonyMoods.ts`); Identify a pasted progression → keys with Roman numerals, Use puts the chords in the tray (`utils/harmonyIdentify.ts`); a dropped MIDI file → pitch-class numbers with counts, keys and scales (`utils/midiNumbers.ts`).
+- Open: FR-006 (agent tools).
