@@ -26,4 +26,4 @@ ACRYL Composer brought a harmony workstation; ACRYLDAW took the harmony engine, 
 - 0.19.2: FR-010 shipped — the dropped MIDI file's notes play with the studio's piano (Play/Stop in the numbers panel).
 - 0.19.1: FR-009 shipped — `utils/harmonyCommon.ts`: the five named progressions mapped to a key's mode chords (Common row) and next-chord ideas (the mode's triads + the borrowed five, minus the chord just used) in the Harmony page.
 - 0.19.0: FR-008 shipped — voicings (`chordVoicings`/`voicingPack` in `utils/harmonyPack.ts`, `voicedMidis` + voicing-aware score in `utils/harmonyScore.ts`, the Voicings switch in the chord pack); 1,116 voicings; Cmaj7/E → E4 G4 B4 C5 with bass E2 in the editor hand-off.
-- All requirements through FR-008 are shipped. 0.18.4: final verification — 132 tests, `tsc` clean, dev-host check 121 rows, archive smoke test PASS. **Done.**
+- All requirements (FR-001 … FR-010) are shipped. 0.19.3: final verification — 136 tests, `tsc` clean, 121 rows active, archive smoke test PASS. **Done.** 0.18.4: final verification — 132 tests, `tsc` clean, dev-host check 121 rows, archive smoke test PASS. **Done.**

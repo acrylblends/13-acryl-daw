@@ -1,6 +1,6 @@
 # What is open
 
-The honest list as of **0.19.2**. Every shipped feature has its version in `CHANGELOG.md` and its status in its milestone spec; this file is the one place to read what is left and why.
+The honest list as of **0.19.3**. Every shipped feature has its version in `CHANGELOG.md` and its status in its milestone spec; this file is the one place to read what is left and why.
 
 ## Blocked or deliberately deferred
 
